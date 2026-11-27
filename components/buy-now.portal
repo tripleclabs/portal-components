@@ -30,9 +30,9 @@
 </style>
 
 <server security="privileged"><![CDATA[
--- Buy now hands the visitor to checkout. The site's own module,
--- lib/checkout.lua, creates the checkout (we recommend a Stripe hosted
--- Checkout Session) and returns its https URL; this export redirects there.
+-- Buy now hands the visitor to checkout. The site's own `checkout` library
+-- creates the checkout (we recommend a Stripe hosted Checkout Session) and
+-- returns its https URL; this export redirects there.
 -- The product comes from the signed props, the quantity from the visitor.
 function exports.submit(props: Props, input: { quantity: integer }): ComponentResult
   if input.quantity < 1 or input.quantity > props.max then

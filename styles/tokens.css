@@ -2,7 +2,7 @@
  *
  * Two tiers. Knobs are the everyday controls: one brand colour, one radius,
  * two font stacks and a density. Semantic tokens are what presets set.
- * Choose a preset with data-preset="editorial|studio" on the theme root
+ * Choose a preset with data-preset="editorial|studio|internal-default" on the theme root
  * (absent = Neutral) and a mode with data-theme="dark"; they combine.
  *
  * Three semantic roles are deliberately never declared here, so they are
@@ -213,6 +213,44 @@
   --portal-shadow-lg: 0 2px 4px rgb(0 0 0 / .4), 0 20px 44px -12px rgb(0 0 0 / .7);
 }
 
+/* Internal default: brand-agnostic workbench defaults for Console embedding. */
+.portal-theme:where([data-preset="internal-default"]) {
+  --portal-brand: #18181b;
+  --portal-radius: 6px;
+  --portal-font: "Inter Variable", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --portal-density: .875;
+  --portal-canvas: #fafafa;
+  --portal-surface: #ffffff;
+  --portal-surface-muted: #f4f4f5;
+  --portal-text: #09090b;
+  --portal-text-muted: #52525b;
+  --portal-border: #8a8a93;
+  --portal-secondary: #f4f4f5;
+  --portal-secondary-content: #18181b;
+  --portal-accent: #e4e4e7;
+  --portal-accent-content: #18181b;
+  --portal-shadow-sm: none;
+  --portal-shadow-md: 0 1px 2px rgb(9 9 11 / .06);
+  --portal-shadow-lg: 0 8px 24px -8px rgb(9 9 11 / .16), 0 2px 6px -2px rgb(9 9 11 / .06);
+  --portal-content-width: 100%;
+}
+.portal-theme:where([data-preset="internal-default"][data-theme="dark"]) {
+  --portal-brand: #fafafa;
+  --portal-canvas: #09090b;
+  --portal-surface: #111113;
+  --portal-surface-muted: #27272a;
+  --portal-text: #fafafa;
+  --portal-text-muted: #a1a1aa;
+  --portal-border: #71717a;
+  --portal-secondary: #27272a;
+  --portal-secondary-content: #fafafa;
+  --portal-accent: #3f3f46;
+  --portal-accent-content: #fafafa;
+  --portal-shadow-sm: none;
+  --portal-shadow-md: 0 1px 2px rgb(0 0 0 / .35);
+  --portal-shadow-lg: 0 12px 32px -8px rgb(0 0 0 / .6), 0 4px 10px -4px rgb(0 0 0 / .4);
+}
+
 .portal-theme[data-density="compact"] { --portal-density: .875; }
 .portal-theme[data-density="roomy"] { --portal-density: 1.125; }
 @media (prefers-reduced-motion: reduce) {
@@ -351,6 +389,12 @@
 .portal-copy { margin-inline-start: auto; padding: .25rem .5rem; font-size: .8125rem; }
 .portal-copy [data-icon="check"], [data-portal-copied] .portal-copy [data-icon="copy"] { display: none; }
 [data-portal-copied] .portal-copy [data-icon="check"] { display: inline-block; color: color-mix(in oklab, var(--portal-success) 75%, var(--portal-text)); }
+/* Coarse pointers (touch devices) get 44px minimum target size in internal-default. */
+@media (pointer: coarse) {
+  .portal-theme:where([data-preset="internal-default"]) :is(.portal-button, .portal-link[data-variant="button"], .portal-tabs__tab, .portal-input, .portal-select) {
+    min-block-size: 44px;
+  }
+}
 /* Reduced motion wins over any --portal-motion value a theme sets. */
 @media (prefers-reduced-motion: reduce) {
   .portal-theme, .portal-theme :where(*, *::before, *::after) { transition-duration: 0s !important; animation: none !important; }

@@ -4,13 +4,14 @@ Add `portal-theme` to the site content root. The supplied stylesheet has no glob
 
 ## Presets and modes
 
-Three presets share one set of markup; only tokens change.
+Three public showcase presets (plus `internal-default` for Console embedding) share one set of markup; only tokens change.
 
 | Preset | Select with | Character |
 | --- | --- | --- |
 | Neutral (default) | no attribute | Zinc greys, Inter, small radii, hairline borders, near-invisible shadow. Your brand colour is the only colour. |
 | Editorial | `data-preset="editorial"` | Warm paper tones, Fraunces display headings, crisp corners, no shadows. |
 | Studio | `data-preset="studio"` | Lavender canvas, vivid brand, Plus Jakarta Sans, pill buttons, soft lift. |
+| Internal default | `data-preset="internal-default"` | Brand-agnostic compact workbench defaults (`6px` radius, `.875` density, `100%` content width, flattened shadows, 44px coarse-pointer touch targets) for Console embedding. |
 
 `data-theme="dark"` selects dark mode and combines with any preset. `data-density="compact"` or `"roomy"` scales spacing and control heights together.
 

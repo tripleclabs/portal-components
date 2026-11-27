@@ -49,17 +49,17 @@ test('generated human and machine references stay synchronized',async()=>{
   for(const [file,content] of await generatedDocuments())assert.equal(await read(file),content,file);
 });
 const knobNames=['--portal-brand','--portal-radius','--portal-font','--portal-font-heading','--portal-density'];
-const presets=['neutral','editorial','studio'], modes=['light','dark'];
+const presets=['neutral','editorial','studio','internal-default'], modes=['light','dark'];
 function blockKey(selector) {
-  const preset=selector.match(/\[data-preset="(\w+)"\]/)?.[1]??'neutral';
-  const mode=selector.match(/\[data-theme="(\w+)"\]/)?.[1]??'light';
+  const preset=selector.match(/\[data-preset="([a-z0-9-]+)"\]/)?.[1]??'neutral';
+  const mode=selector.match(/\[data-theme="([a-z0-9-]+)"\]/)?.[1]??'light';
   return `${preset}-${mode}`;
 }
 // Mirrors the cascade: Neutral light, Neutral dark, preset light, preset dark.
 async function themeBlocks() {
   const css=await read('styles/tokens.css');
   const blocks=new Map();
-  for(const [,selector,body] of css.matchAll(/^(\.portal-theme(?::where\((?:\[data-(?:preset|theme)="\w+"\])+\))?)\s*\{([^}]*)\}/gm)) {
+  for(const [,selector,body] of css.matchAll(/^(\.portal-theme(?::where\((?:\[data-(?:preset|theme)="[a-z0-9-]+"\])+\))?)\s*\{([^}]*)\}/gm)) {
     blocks.set(blockKey(selector),Object.fromEntries([...body.matchAll(/(--portal-[a-z0-9-]+):\s*([^;]+);/g)].map(([,name,value])=>[name,value.trim()])));
   }
   return {css,blocks};
@@ -452,4 +452,16 @@ test('evented components stay static in the showcase, which has no signer', asyn
   const estimate=await read('rendered/estimate-panel.html');
   assert.match(estimate,/data-portal-change="estimate"/);
   assert.match(estimate,/data-portal-region="c1-total"/);
+});
+test('internal-default preset defines 44px touch targets for coarse pointers', async () => {
+  const css=await read('styles/tokens.css');
+  const shared=css.slice(css.indexOf('/* Shared foundations'));
+  const match=shared.match(/@media\s*\(pointer:\s*coarse\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(match,'@media (pointer: coarse) block exists in shared foundations');
+  const rule=match[1];
+  assert.match(rule,/\.portal-theme:where\(\[data-preset="internal-default"\]\)\s+:is\(/);
+  for(const selector of ['.portal-button','.portal-link[data-variant="button"]','.portal-tabs__tab','.portal-input','.portal-select']) {
+    assert.ok(rule.includes(selector),`coarse-pointer touch target includes ${selector}`);
+  }
+  assert.match(rule,/min-block-size:\s*44px\b/);
 });

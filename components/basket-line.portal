@@ -3,7 +3,7 @@
   <prop name="detail" type="string" nullable="true"/>
   <prop name="quantity" type="string" nullable="true"/>
   <prop name="total" type="string" required="true"/>
-  <prop name="line" type="object" nullable="true" description="The basket line this row edits. With it, the row shows a quantity control and Update and Remove buttons, handled by the site's lib/basket.lua.">
+  <prop name="line" type="object" nullable="true" description="The basket line this row edits. With it, the row shows a quantity control and Update and Remove buttons, handled by the site's `basket` library.">
     <prop name="id" type="string" required="true"/>
     <prop name="quantity" type="integer" required="true"/>
   </prop>
@@ -55,8 +55,8 @@
 </style>
 
 <server security="privileged"><![CDATA[
--- Update and Remove change the visitor's basket through the site's own module,
--- lib/basket.lua, which owns the basket and checks that the line is this
+-- Update and Remove change the visitor's basket through the site's own
+-- `basket` library, which owns the basket and checks that the line is this
 -- visitor's: the signed lineId only proves which row was clicked.
 function exports.update(props: Props, input: { lineId: string, quantity: integer }): ComponentResult
   if input.quantity < 1 then

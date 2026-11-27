@@ -2,7 +2,7 @@
 
 ## Props
 
-In a `.portal` file (a page or a component) the `ui:` and `t:` prefixes are implicit. A plain `.html` page declares `xmlns:ui="urn:cococo:ui"` and `xmlns:t="urn:cococo:dataxml"` once, on its root. The samples below assume either. Literal attributes supply string props; `t:bind-PROP` preserves the JSON type of a DataXML expression:
+A page is a part of a Portal site: its route, its template, its server Lua and the handlers that Lua exports to it. In page and component templates the `ui:` and `t:` prefixes are implicit: write no `xmlns` declarations. Literal attributes supply string props; `t:bind-PROP` preserves the JSON type of a DataXML expression:
 
 ```xml
 <ui:button variant="secondary" t:bind-disabled="true">
@@ -24,7 +24,7 @@ A string, number or boolean stays that type; values are validated before renderi
 
 Unnamed children fill the default slot. `ui:fill` selects a declared named slot. Content runs in the caller's lexical scope; a child's template sees its own props, `slots.<name>` presence flags and `component.id`, not caller data or credentials. Empty supplied slots suppress fallback content. Named fills are not separate components and cannot fetch data.
 
-A component is one file, `components/<name>.portal`, with up to four top-level blocks: `<props>` declares its props and slots, `<template>` holds its markup (exactly one root, using `ui:outlet`), `<style>` its CSS and `<server>` its event handlers (see Component events). Only `<template>` is required.
+A component is one `.portal` file (in this library, `components/<name>.portal`; in a site, one component part) with up to four top-level blocks: `<props>` declares its props and slots, `<template>` holds its markup (exactly one root, using `ui:outlet`), `<style>` its CSS and `<server>` its event handlers (see Component events). Only `<template>` is required.
 
 ```xml
 <props>
@@ -109,7 +109,7 @@ end
 - `t:change="name"` on the root or a container re-runs that export as the visitor edits a control inside it, and re-renders only the parts marked `t:live="part"` (each part a name, never containing the controls being edited). Without JavaScript there is no live update; a click still posts and the live parts render with the result.
 - Event names are static and must be exports of the same file. A page cannot use `t:click`, `t:submit`, `t:change` or `t:live`; they belong to components.
 
-**The server block.** `<server>` holds Lua (wrap it in CDATA when it contains `<` or `&`). Each export is typed: `function exports.name(props: Props, input: { … }): ComponentResult`. `Props` comes from `<props>`; the input type lists the visitor fields the export accepts (strings, numbers, integers, booleans, literal unions, optional fields and arrays of those). Posted values are checked against it before the export runs and undeclared fields are dropped. By default a component is pure: no `ctx`, no modules, just the language. `security="privileged"` gives its exports `ctx` under the visitor's Portal access, as a page handler has, so they can load your site's own modules (`ctx.script.load("checkout")`, a `lib/checkout.lua`). That attribute is the whole consent; read a privileged component before you ship it.
+**The server block.** `<server>` holds Lua (wrap it in CDATA when it contains `<` or `&`). Each export is typed: `function exports.name(props: Props, input: { … }): ComponentResult`. `Props` comes from `<props>`; the input type lists the visitor fields the export accepts (strings, numbers, integers, booleans, literal unions, optional fields and arrays of those). Posted values are checked against it before the export runs and undeclared fields are dropped. By default a component is pure: no `ctx`, no modules, just the language. `security="privileged"` gives its exports `ctx` under the visitor's Portal access, as a page handler has, so they can load your site's own library parts (`ctx.script.load("checkout")` loads the library named `checkout`). That attribute is the whole consent; read a privileged component before you ship it.
 
 **Results.** An export returns a table:
 
@@ -133,10 +133,10 @@ With JavaScript the runtime *morphs* the response into the page: it changes only
 
 **`t:change` exports should only read.** They run on every edit, with the component's one security level (a privileged component's change export could write). Nothing enforces read-only; keep writes behind `t:click` or `t:submit`.
 
-**Buy now and checkout.** The bundled `buy-now` is privileged: its `submit` export checks the quantity, then calls `ctx.script.load("checkout").create({ productId = …, quantity = … })` and redirects to the `url` it returns. The library is not a shop; `lib/checkout.lua` is yours. We recommend Stripe hosted Checkout, so card details are entered on Stripe's page and never reach your portal:
+**Buy now and checkout.** The bundled `buy-now` is privileged: its `submit` export checks the quantity, then calls `ctx.script.load("checkout").create({ productId = …, quantity = … })` and redirects to the `url` it returns. The library is not a shop; the `checkout` library is yours. We recommend Stripe hosted Checkout, so card details are entered on Stripe's page and never reach your portal:
 
 ```lua
--- lib/checkout.lua: the site's checkout, which buy-now calls.
+-- The site's library part named "checkout", which buy-now calls.
 local checkout = {}
 
 function checkout.create(order)
@@ -154,7 +154,7 @@ end
 return checkout
 ```
 
-Confirm payment from Stripe's webhook, not from the visitor arriving at `success_url`. `basket-line` follows the same pattern with `lib/basket.lua` (`update(lineId, quantity)` and `remove(lineId)`), and must check that the line is the visitor's.
+Confirm payment from Stripe's webhook, not from the visitor arriving at `success_url`. `basket-line` follows the same pattern with a library part named `basket` (`update(lineId, quantity)` and `remove(lineId)`), and must check that the line is the visitor's.
 
 **`integer` is not `type="number"`.** `type="integer"` in a `<prop>` and `integer` in an input type describe the value. `<input type="number">` is only the HTML control, whose value is posted as text; the export's input type decides how it is read, so `2.5` posted to an `integer` field fails validation (422) rather than being rounded.
 
@@ -162,7 +162,7 @@ Confirm payment from Stripe's webhook, not from the visitor arriving at `success
 
 Pass stable, unique IDs for form controls and association references. A component's internal generated identity does not leak into caller slot scope. Prefer page view models containing precomputed IDs when rendering repeated fields; never reuse one literal id in a loop. Component invocation keys identify repeated siblings; they do not authorize access or replace explicit HTML form IDs.
 
-To override Card, copy `components/card.portal` to your site's same path: its props, markup and style come with it. Local resolution takes precedence. Keep all required slots/props expected by existing callers or change those callers. Rules for classes several components share (choice, table, panel and the like) and the theme foundations stay in the bundled base stylesheet. There is no automatic update merge or CLI installer in v1.
+To override Card, copy it into your site as a component part named `card` (the Portal studio's "Copy to site", or import `components/card.portal`): its props, markup and style come with it. The site's component takes precedence by name. Keep all required slots/props expected by existing callers or change those callers. Rules for classes several components share (choice, table, panel and the like) and the theme foundations stay in the bundled base stylesheet. There is no automatic update merge or CLI installer in v1.
 
 ## Frequent errors
 
@@ -175,7 +175,7 @@ To override Card, copy `components/card.portal` to your site's same path: its pr
 | `@click="save"` or `v-on:click` in a component | `t:click="save"` on a `<button>`, with `exports.save` in its `<server>` |
 | `{{ props.title }}` | `t:text="props.title"` |
 | A component reads `data.customer` implicitly | Pass a declared prop from the caller |
-| Copy only part of a component | Copy its whole `.portal` file |
+| Copy only part of a component | Copy the whole component |
 | A placeholder used instead of a label | A visible label associated with the input id |
 
 Scoped slots, automatic client hydration and component-owned Lua loaders are not v1 features: a component never fetches while it renders, and its exports run only on its own events. The single-file model leaves room for later extensions without inventing them today.

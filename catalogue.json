@@ -381,7 +381,7 @@
       "source": "components/basket-line.portal",
       "example": "examples/basket-line.html",
       "rendered": "rendered/basket-line.html",
-      "accessibility": "Each line is an article headed by an h3 with the product name, so screen-reader users can move line by line. Totals are preformatted by the server. With line, the row shows a labelled quantity input and Update and Remove buttons whose accessible names include the product name (visually hidden), so repeated rows stay distinct. Privileged: those buttons run the site's lib/basket.lua, which must check that the line belongs to the visitor. Without line, put edit and remove actions in the actions slot, with the same context.",
+      "accessibility": "Each line is an article headed by an h3 with the product name, so screen-reader users can move line by line. Totals are preformatted by the server. With line, the row shows a labelled quantity input and Update and Remove buttons whose accessible names include the product name (visually hidden), so repeated rows stay distinct. Privileged: those buttons call the site's own `basket` library, which must check that the line belongs to the visitor. Without line, put edit and remove actions in the actions slot, with the same context.",
       "tokenReference": "docs/tokens.md"
     },
     {
@@ -391,7 +391,7 @@
       "source": "components/buy-now.portal",
       "example": "examples/buy-now.html",
       "rendered": "rendered/buy-now.html",
-      "accessibility": "The quantity is a labelled native number input and the button a real submit button, so it works without JavaScript and from the keyboard; Enter in the quantity submits. The button's accessible name includes the product name (visually hidden), so several on one page stay distinct. Errors render in a role=\"alert\" region. Privileged: its server export runs the site's lib/checkout.lua with the visitor's Portal access and may redirect to an https checkout page.",
+      "accessibility": "The quantity is a labelled native number input and the button a real submit button, so it works without JavaScript and from the keyboard; Enter in the quantity submits. The button's accessible name includes the product name (visually hidden), so several on one page stay distinct. Errors render in a role=\"alert\" region. Privileged: its server export runs the site's own `checkout` library with the visitor's Portal access and may redirect to an https checkout page.",
       "tokenReference": "docs/tokens.md"
     },
     {

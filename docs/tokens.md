@@ -1,6 +1,6 @@
 # Token reference
 
-Generated from styles/tokens.css. Set tokens on the theme root or on a wrapper around components. Presets (`data-preset="editorial"` or `"studio"`, absent for Neutral) and dark mode (`data-theme="dark"`) change the semantic values; the names stay the same.
+Generated from styles/tokens.css. Set tokens on the theme root or on a wrapper around components. Presets (`data-preset="editorial"`, `"studio"` or `"internal-default"`, absent for Neutral) and dark mode (`data-theme="dark"`) change the semantic values; the names stay the same.
 
 ## Knobs
 

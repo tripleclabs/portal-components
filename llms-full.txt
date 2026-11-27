@@ -4,14 +4,14 @@ Read `docs/authoring.md` and `docs/components.md` before generating a page. `cat
 
 ## Hard rules
 
-1. Write XML-shaped HTML. In a `.portal` file `ui:` and `t:` are implicit; a plain `.html` page declares `xmlns:ui="urn:cococo:ui"` and `xmlns:t="urn:cococo:dataxml"` on its root. Close void elements in source: `<input/>`.
+1. Write XML-shaped HTML. Page and component templates bind `ui:` and `t:` implicitly; write no `xmlns` declarations. Close void elements in source: `<input/>`.
 2. Invoke `<ui:button variant="secondary" t:bind-disabled="input.disabled">`. Literal attributes supply strings; `t:bind-PROP` supplies a typed DataXML expression. No JavaScript expressions, Vue bindings or prop child elements.
 3. Unnamed children fill the default slot. Named content uses `<ui:fill name="footer">`. Templates use `<ui:outlet/>`. Caller slots keep caller scope; component internals only receive `props`, slot-presence flags and `component.id`.
 4. Only use declared props and slots. Names/enum values are exact and case-sensitive, including camelCase props. Use `t:bind-disabled="true"` / `"false"` for boolean constants and `t:bind-value="65"` for a numeric prop. Literal `disabled="true"` is a string and fails a boolean contract. Use `key` or `t:bind-key` for component identity, not a prop; inside `t:for`, key every evented instance from its data (`t:bind-key="line.id"`) so an update patches the row instead of replacing it. The old portal-component/portal-prop/portal-fill/portal-outlet syntax is rejected.
 5. Components render purely: they never fetch while rendering. Keep page data in page Lua and page forms. A component may handle its own events with `t:click` (on a `<button>`), `<form t:submit>` or `t:change` plus `t:live`, bound to typed exports in its `<server>` block; see "Component events" in `docs/authoring.md`. No `<script>`, onclick, client Lua or arbitrary networking.
 6. Use real HTML labels, control ids, names and native form semantics. Set button type=submit intentionally. Provide unique ids for repeated controls, and match `for`/`describedby` exactly.
 7. Internal URLs use the standard Portal mount-aware helpers/HTML handling. Do not hardcode a staff-preview prefix.
-8. Brand with documented `--portal-*` variables (see "Theming" below). To change a component copy its whole `components/<name>.portal` file locally (props, template and style); do not edit the host bundle. Every selector in a component's `<style>` starts with its root class.
+8. Brand with documented `--portal-*` variables (see "Theming" below). To change a component, copy the whole component into the site as a component part of the same name (Copy to site, or import its `components/<name>.portal`): props, template and style; the site's component overrides the bundled one by name. Do not edit the host bundle. Every selector in a component's `<style>` starts with its root class.
 9. Do not infer upload, sorting, client state or combobox functionality from visual markup. Dialog, tabs, quantity and copy work only through the runtime behaviours their components emit; menu and popover use native popovers. Read each component's limits.
 10. `t:if` and ternary conditions are truthiness only: there is no `==`. Branch on booleans or present/absent values, or use the `remove`/`replace` filters to turn a known enum value into an empty string. `data-portal-*` attributes must be static: wrap a component in a page-owned element to make it a region.
 11. Use one h1 per page: `hero` and `page-header` each render an h1, so a page uses one or the other, once.
@@ -19,7 +19,7 @@ Read `docs/authoring.md` and `docs/components.md` before generating a page. `cat
 13. An export is `function exports.name(props: Props, input: { … }): ComponentResult` and returns `{ render = … }` (the template sees `result`), `{ errors = { { path, message } } }` (the template sees `errors`, status 422) or `{ redirect = "/path" }`; only `security="privileged"` components may redirect to an `https://` URL. `result` and `errors` are nil before any event.
 14. Props are trusted (sealed in a visitor-bound token); controls are visitor input checked against the export's input type. Signed call values prove which button was pressed, not that the visitor may act: check ownership in the export or the module it calls. `t:change` exports run on every edit: they should only read.
 15. Declaration `type="integer"` describes a value; HTML `<input type="number">` is only a control whose text the export's input type reads. Use `integer` for counts, `number` for prices.
-16. Checkout and ordering work through privileged component exports. For buy-it-now use `buy-now` with the site's own `lib/checkout.lua` (its `create({ productId, quantity })` returns `{ url }`, and `submit` redirects there); for basket rows use `basket-line` with `lib/basket.lua`. Recommend Stripe hosted Checkout so card details never reach the portal, price on the server, and confirm payment from the provider's webhook. See "Component events" in `docs/authoring.md`.
+16. Checkout and ordering work through privileged component exports. For buy-it-now use `buy-now` with the site's own library part named `checkout` (its `create({ productId, quantity })` returns `{ url }`, and `submit` redirects there); for basket rows use `basket-line` with a library part named `basket`. Recommend Stripe hosted Checkout so card details never reach the portal, price on the server, and confirm payment from the provider's webhook. See "Component events" in `docs/authoring.md`.
 
 ## Recommended workflow
 
@@ -55,7 +55,7 @@ Use `docs/layouts.md` for the four page examples above. Each includes full DataX
 
 ## Props
 
-In a `.portal` file (a page or a component) the `ui:` and `t:` prefixes are implicit. A plain `.html` page declares `xmlns:ui="urn:cococo:ui"` and `xmlns:t="urn:cococo:dataxml"` once, on its root. The samples below assume either. Literal attributes supply string props; `t:bind-PROP` preserves the JSON type of a DataXML expression:
+A page is a part of a Portal site: its route, its template, its server Lua and the handlers that Lua exports to it. In page and component templates the `ui:` and `t:` prefixes are implicit: write no `xmlns` declarations. Literal attributes supply string props; `t:bind-PROP` preserves the JSON type of a DataXML expression:
 
 ```xml
 <ui:button variant="secondary" t:bind-disabled="true">
@@ -77,7 +77,7 @@ A string, number or boolean stays that type; values are validated before renderi
 
 Unnamed children fill the default slot. `ui:fill` selects a declared named slot. Content runs in the caller's lexical scope; a child's template sees its own props, `slots.<name>` presence flags and `component.id`, not caller data or credentials. Empty supplied slots suppress fallback content. Named fills are not separate components and cannot fetch data.
 
-A component is one file, `components/<name>.portal`, with up to four top-level blocks: `<props>` declares its props and slots, `<template>` holds its markup (exactly one root, using `ui:outlet`), `<style>` its CSS and `<server>` its event handlers (see Component events). Only `<template>` is required.
+A component is one `.portal` file (in this library, `components/<name>.portal`; in a site, one component part) with up to four top-level blocks: `<props>` declares its props and slots, `<template>` holds its markup (exactly one root, using `ui:outlet`), `<style>` its CSS and `<server>` its event handlers (see Component events). Only `<template>` is required.
 
 ```xml
 <props>
@@ -162,7 +162,7 @@ end
 - `t:change="name"` on the root or a container re-runs that export as the visitor edits a control inside it, and re-renders only the parts marked `t:live="part"` (each part a name, never containing the controls being edited). Without JavaScript there is no live update; a click still posts and the live parts render with the result.
 - Event names are static and must be exports of the same file. A page cannot use `t:click`, `t:submit`, `t:change` or `t:live`; they belong to components.
 
-**The server block.** `<server>` holds Lua (wrap it in CDATA when it contains `<` or `&`). Each export is typed: `function exports.name(props: Props, input: { … }): ComponentResult`. `Props` comes from `<props>`; the input type lists the visitor fields the export accepts (strings, numbers, integers, booleans, literal unions, optional fields and arrays of those). Posted values are checked against it before the export runs and undeclared fields are dropped. By default a component is pure: no `ctx`, no modules, just the language. `security="privileged"` gives its exports `ctx` under the visitor's Portal access, as a page handler has, so they can load your site's own modules (`ctx.script.load("checkout")`, a `lib/checkout.lua`). That attribute is the whole consent; read a privileged component before you ship it.
+**The server block.** `<server>` holds Lua (wrap it in CDATA when it contains `<` or `&`). Each export is typed: `function exports.name(props: Props, input: { … }): ComponentResult`. `Props` comes from `<props>`; the input type lists the visitor fields the export accepts (strings, numbers, integers, booleans, literal unions, optional fields and arrays of those). Posted values are checked against it before the export runs and undeclared fields are dropped. By default a component is pure: no `ctx`, no modules, just the language. `security="privileged"` gives its exports `ctx` under the visitor's Portal access, as a page handler has, so they can load your site's own library parts (`ctx.script.load("checkout")` loads the library named `checkout`). That attribute is the whole consent; read a privileged component before you ship it.
 
 **Results.** An export returns a table:
 
@@ -186,10 +186,10 @@ With JavaScript the runtime *morphs* the response into the page: it changes only
 
 **`t:change` exports should only read.** They run on every edit, with the component's one security level (a privileged component's change export could write). Nothing enforces read-only; keep writes behind `t:click` or `t:submit`.
 
-**Buy now and checkout.** The bundled `buy-now` is privileged: its `submit` export checks the quantity, then calls `ctx.script.load("checkout").create({ productId = …, quantity = … })` and redirects to the `url` it returns. The library is not a shop; `lib/checkout.lua` is yours. We recommend Stripe hosted Checkout, so card details are entered on Stripe's page and never reach your portal:
+**Buy now and checkout.** The bundled `buy-now` is privileged: its `submit` export checks the quantity, then calls `ctx.script.load("checkout").create({ productId = …, quantity = … })` and redirects to the `url` it returns. The library is not a shop; the `checkout` library is yours. We recommend Stripe hosted Checkout, so card details are entered on Stripe's page and never reach your portal:
 
 ```lua
--- lib/checkout.lua: the site's checkout, which buy-now calls.
+-- The site's library part named "checkout", which buy-now calls.
 local checkout = {}
 
 function checkout.create(order)
@@ -207,7 +207,7 @@ end
 return checkout
 ```
 
-Confirm payment from Stripe's webhook, not from the visitor arriving at `success_url`. `basket-line` follows the same pattern with `lib/basket.lua` (`update(lineId, quantity)` and `remove(lineId)`), and must check that the line is the visitor's.
+Confirm payment from Stripe's webhook, not from the visitor arriving at `success_url`. `basket-line` follows the same pattern with a library part named `basket` (`update(lineId, quantity)` and `remove(lineId)`), and must check that the line is the visitor's.
 
 **`integer` is not `type="number"`.** `type="integer"` in a `<prop>` and `integer` in an input type describe the value. `<input type="number">` is only the HTML control, whose value is posted as text; the export's input type decides how it is read, so `2.5` posted to an `integer` field fails validation (422) rather than being rounded.
 
@@ -215,7 +215,7 @@ Confirm payment from Stripe's webhook, not from the visitor arriving at `success
 
 Pass stable, unique IDs for form controls and association references. A component's internal generated identity does not leak into caller slot scope. Prefer page view models containing precomputed IDs when rendering repeated fields; never reuse one literal id in a loop. Component invocation keys identify repeated siblings; they do not authorize access or replace explicit HTML form IDs.
 
-To override Card, copy `components/card.portal` to your site's same path: its props, markup and style come with it. Local resolution takes precedence. Keep all required slots/props expected by existing callers or change those callers. Rules for classes several components share (choice, table, panel and the like) and the theme foundations stay in the bundled base stylesheet. There is no automatic update merge or CLI installer in v1.
+To override Card, copy it into your site as a component part named `card` (the Portal studio's "Copy to site", or import `components/card.portal`): its props, markup and style come with it. The site's component takes precedence by name. Keep all required slots/props expected by existing callers or change those callers. Rules for classes several components share (choice, table, panel and the like) and the theme foundations stay in the bundled base stylesheet. There is no automatic update merge or CLI installer in v1.
 
 ## Frequent errors
 
@@ -228,7 +228,7 @@ To override Card, copy `components/card.portal` to your site's same path: its pr
 | `@click="save"` or `v-on:click` in a component | `t:click="save"` on a `<button>`, with `exports.save` in its `<server>` |
 | `{{ props.title }}` | `t:text="props.title"` |
 | A component reads `data.customer` implicitly | Pass a declared prop from the caller |
-| Copy only part of a component | Copy its whole `.portal` file |
+| Copy only part of a component | Copy the whole component |
 | A placeholder used instead of a label | A visible label associated with the input id |
 
 Scoped slots, automatic client hydration and component-owned Lua loaders are not v1 features: a component never fetches while it renders, and its exports run only on its own events. The single-file model leaves room for later extensions without inventing them today.
@@ -279,13 +279,14 @@ Add `portal-theme` to the site content root. The supplied stylesheet has no glob
 
 ## Presets and modes
 
-Three presets share one set of markup; only tokens change.
+Three public showcase presets (plus `internal-default` for Console embedding) share one set of markup; only tokens change.
 
 | Preset | Select with | Character |
 | --- | --- | --- |
 | Neutral (default) | no attribute | Zinc greys, Inter, small radii, hairline borders, near-invisible shadow. Your brand colour is the only colour. |
 | Editorial | `data-preset="editorial"` | Warm paper tones, Fraunces display headings, crisp corners, no shadows. |
 | Studio | `data-preset="studio"` | Lavender canvas, vivid brand, Plus Jakarta Sans, pill buttons, soft lift. |
+| Internal default | `data-preset="internal-default"` | Brand-agnostic compact workbench defaults (`6px` radius, `.875` density, `100%` content width, flattened shadows, 44px coarse-pointer touch targets) for Console embedding. |
 
 `data-theme="dark"` selects dark mode and combines with any preset. `data-density="compact"` or `"roomy"` scales spacing and control heights together.
 
@@ -350,7 +351,7 @@ Do not add a second `portal-theme` class to nested elements: that resets the def
 
 # Token reference
 
-Generated from styles/tokens.css. Set tokens on the theme root or on a wrapper around components. Presets (`data-preset="editorial"` or `"studio"`, absent for Neutral) and dark mode (`data-theme="dark"`) change the semantic values; the names stay the same.
+Generated from styles/tokens.css. Set tokens on the theme root or on a wrapper around components. Presets (`data-preset="editorial"`, `"studio"` or `"internal-default"`, absent for Neutral) and dark mode (`data-theme="dark"`) change the semantic values; the names stay the same.
 
 ## Knobs
 
@@ -424,7 +425,7 @@ Optional and undeclared; each falls back to the semantic tokens.
 
 Generated from catalogue.json, the component files (components/<name>.portal) and executable example source. Do not edit this file directly. Library 0.4.1, contract 1.
 
-Usage snippets go inside a page template. In a `.portal` file the `ui:` and `t:` prefixes are implicit; a plain `.html` page declares `xmlns:ui="urn:cococo:ui"` and `xmlns:t="urn:cococo:dataxml"` on its root.
+Usage snippets go inside a page template, where the `ui:` and `t:` prefixes are implicit: write no `xmlns` declarations.
 
 ## button
 
@@ -1728,7 +1729,7 @@ Slots:
 
 ### Accessibility and limits
 
-Each line is an article headed by an h3 with the product name, so screen-reader users can move line by line. Totals are preformatted by the server. With line, the row shows a labelled quantity input and Update and Remove buttons whose accessible names include the product name (visually hidden), so repeated rows stay distinct. Privileged: those buttons run the site's lib/basket.lua, which must check that the line belongs to the visitor. Without line, put edit and remove actions in the actions slot, with the same context.
+Each line is an article headed by an h3 with the product name, so screen-reader users can move line by line. Totals are preformatted by the server. With line, the row shows a labelled quantity input and Update and Remove buttons whose accessible names include the product name (visually hidden), so repeated rows stay distinct. Privileged: those buttons call the site's own `basket` library, which must check that the line belongs to the visitor. Without line, put edit and remove actions in the actions slot, with the same context.
 
 ## buy-now
 
@@ -1756,7 +1757,7 @@ None.
 
 ### Accessibility and limits
 
-The quantity is a labelled native number input and the button a real submit button, so it works without JavaScript and from the keyboard; Enter in the quantity submits. The button's accessible name includes the product name (visually hidden), so several on one page stay distinct. Errors render in a role="alert" region. Privileged: its server export runs the site's lib/checkout.lua with the visitor's Portal access and may redirect to an https checkout page.
+The quantity is a labelled native number input and the button a real submit button, so it works without JavaScript and from the keyboard; Enter in the quantity submits. The button's accessible name includes the product name (visually hidden), so several on one page stay distinct. Errors render in a role="alert" region. Privileged: its server export runs the site's own `checkout` library with the visitor's Portal access and may redirect to an https checkout page.
 
 ## order-summary
 
