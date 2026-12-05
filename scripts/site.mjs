@@ -23,11 +23,11 @@ export async function inputFiles(base = root) {
   return Object.fromEntries(Object.entries(inputs).sort(([a],[b])=>a.localeCompare(b)));
 }
 export async function verifyRendered(catalogue,base=root) {
-  const manifest = JSON.parse(await readFile(path.join(base,'rendered/manifest.json'),'utf8').catch(()=>{throw new Error('Missing actual-renderer manifest; run portal-showcase-render first.')}));
+  const manifest = JSON.parse(await readFile(path.join(base,'rendered/manifest.json'),'utf8').catch(()=>{throw new Error('Missing actual-renderer manifest; run scripts/render-portal-components.py --authored --write first.')}));
   if (manifest.contractVersion !== catalogue.contractVersion || manifest.libraryVersion !== catalogue.version || !manifest.rendererRevision) throw new Error('Renderer/library compatibility mismatch');
   const actual = await inputFiles(base);
   const expected = Object.fromEntries(Object.entries(manifest.inputFiles??{}).sort(([a],[b])=>a.localeCompare(b)));
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error('Render inputs changed; regenerate examples with the actual Swift renderer.');
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error('Render inputs changed; regenerate examples with scripts/render-portal-components.py --authored --write.');
   if (JSON.stringify(Object.keys(manifest.examples??{}).sort()) !== JSON.stringify([...catalogue.components,...(catalogue.layouts??[])].map(c=>c.name).sort())) throw new Error('Rendered example inventory differs from catalogue');
   for (const item of [...catalogue.components,...(catalogue.layouts??[])]) {
     const entry = manifest.examples[item.name];

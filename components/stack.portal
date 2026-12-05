@@ -1,14 +1,14 @@
 <props>
-  <prop name="direction" type="string" default="vertical" enum="vertical horizontal"/>
-  <prop name="gap" type="string" default="md" enum="sm md lg"/>
-  <prop name="align" type="string" default="stretch" enum="stretch start center end"/>
-  <slot name="default" required="true"/>
+  prop direction: "vertical" | "horizontal" = "vertical"
+  prop gap: "sm" | "md" | "lg" = "md"
+  prop align: "stretch" | "start" | "center" | "end" = "stretch"
+  slot default
 </props>
 
 <template>
-<div class="portal-stack" t:attr-data-direction="props.direction" t:attr-data-gap="props.gap" t:attr-data-align="props.align">
-  <ui:outlet name="default"/>
-</div>
+  <div class="portal-stack" data-direction={props.direction} data-gap={props.gap} data-align={props.align}>
+    <slot />
+  </div>
 </template>
 
 <style>

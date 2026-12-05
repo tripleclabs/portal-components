@@ -1,0 +1,16 @@
+<main class="portal-theme portal-example">
+  <ui:master-detail ratio="1:2" stickyDetail={true}>
+    <slot:master>
+      <ui:data-list title="Jobs" count="2">
+        <ui:record-card title="JOB-4021" subtitle="Heidelberg XL-106" badge="Running" badgeVariant="success" active={true} />
+        <ui:record-card title="JOB-4022" subtitle="Komori GL-840" badge="Queued" badgeVariant="neutral" />
+      </ui:data-list>
+    </slot:master>
+    <slot:detail>
+      <ui:card>
+        <slot:header><h2>JOB-4021 Details</h2></slot:header>
+        <p>12,000 sheets · 300gsm Silk · CMYK + Pantone 286 C</p>
+      </ui:card>
+    </slot:detail>
+  </ui:master-detail>
+</main>

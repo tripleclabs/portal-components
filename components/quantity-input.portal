@@ -1,29 +1,29 @@
 <props>
-  <prop name="id" type="string" nullable="true"/>
-  <prop name="name" type="string" required="true"/>
-  <prop name="label" type="string" required="true"/>
-  <prop name="value" type="integer" default="1"/>
-  <prop name="min" type="integer" default="1"/>
-  <prop name="max" type="integer" nullable="true"/>
-  <prop name="step" type="integer" default="1"/>
-  <prop name="disabled" type="boolean" default="false"/>
-  <prop name="decreaseLabel" type="string" default="Decrease quantity"/>
-  <prop name="increaseLabel" type="string" default="Increase quantity"/>
+  prop id: string?
+  prop name: string
+  prop label: string
+  prop value: int = 1
+  prop min: int = 1
+  prop max: int?
+  prop step: int = 1
+  prop disabled: bool = false
+  prop decreaseLabel: string = "Decrease quantity"
+  prop increaseLabel: string = "Increase quantity"
 </props>
 
 <template>
-<div class="portal-quantity">
-  <label class="portal-label" t:attr-for="props.id ?? component.id" t:text="props.label"/>
-  <div class="portal-quantity__control" data-portal-behavior="quantity">
-    <button type="button" class="portal-quantity__step" data-portal-command="decrement" data-portal-enhanced-only="" hidden="hidden" t:attr-aria-label="props.decreaseLabel">
-      <ui:icon name="minus" size="sm"/>
-    </button>
-    <input type="number" class="portal-input" data-portal-control="value" inputmode="numeric" required="required" t:attr-id="props.id ?? component.id" t:attr-name="props.name" t:attr-value="props.value" t:attr-min="props.min" t:attr-max="props.max" t:attr-step="props.step" t:attr-disabled="props.disabled"/>
-    <button type="button" class="portal-quantity__step" data-portal-command="increment" data-portal-enhanced-only="" hidden="hidden" t:attr-aria-label="props.increaseLabel">
-      <ui:icon name="plus" size="sm"/>
-    </button>
+  <div class="portal-quantity">
+    <label class="portal-label" for={props.id | default(component.id)}>{props.label}</label>
+    <div class="portal-quantity__control" @behavior="quantity">
+      <button type="button" class="portal-quantity__step" data-portal-command="decrement" data-portal-enhanced-only hidden aria-label={props.decreaseLabel}>
+        <ui:icon name="minus" size="sm" />
+      </button>
+      <input type="number" class="portal-input" data-portal-control="value" inputmode="numeric" required id={props.id | default(component.id)} name={props.name} value={props.value} min={props.min} max={props.max} step={props.step} disabled={props.disabled} />
+      <button type="button" class="portal-quantity__step" data-portal-command="increment" data-portal-enhanced-only hidden aria-label={props.increaseLabel}>
+        <ui:icon name="plus" size="sm" />
+      </button>
+    </div>
   </div>
-</div>
 </template>
 
 <style>

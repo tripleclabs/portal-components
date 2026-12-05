@@ -1,25 +1,31 @@
 <props>
-  <prop name="title" type="string" required="true"/>
-  <prop name="description" type="string" nullable="true"/>
-  <slot name="breadcrumbs"/>
-  <slot name="actions"/>
+  prop title: string
+  prop description: string?
+  slot breadcrumbs?
+  slot actions?
 </props>
 
 <template>
-<header class="portal-page-header">
-  <div class="portal-page-header__breadcrumbs" t:if="slots.breadcrumbs">
-    <ui:outlet name="breadcrumbs"/>
-  </div>
-  <div class="portal-page-header__row">
-    <div class="portal-page-header__text">
-      <h1 t:text="props.title"/>
-      <p class="portal-page-header__description" t:if="props.description" t:text="props.description"/>
+  <header class="portal-page-header">
+    {#if slots.breadcrumbs}
+      <div class="portal-page-header__breadcrumbs">
+        <slot name="breadcrumbs" />
+      </div>
+    {/if}
+    <div class="portal-page-header__row">
+      <div class="portal-page-header__text">
+        <h1>{props.title}</h1>
+        {#if props.description}
+          <p class="portal-page-header__description">{props.description}</p>
+        {/if}
+      </div>
+      {#if slots.actions}
+        <div class="portal-page-header__actions">
+          <slot name="actions" />
+        </div>
+      {/if}
     </div>
-    <div class="portal-page-header__actions" t:if="slots.actions">
-      <ui:outlet name="actions"/>
-    </div>
-  </div>
-</header>
+  </header>
 </template>
 
 <style>

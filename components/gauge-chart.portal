@@ -1,0 +1,131 @@
+<props>
+  prop label: string
+  prop value: number = 0
+  prop max: number = 100
+  prop unit: string = "%"
+  prop subtitle: string?
+  prop tone: "primary" | "success" | "warning" | "danger" = "primary"
+</props>
+
+<template>
+  <article class="portal-gauge portal-panel" data-tone={props.tone}>
+    {#let safeMax = props.max if props.max > 0 else 100}
+      {#let rawPct = (props.value / safeMax) * 100}
+        {#let clampedLow = rawPct if rawPct >= 0 else 0}
+          {#let clamped = clampedLow if clampedLow <= 100 else 100}
+            {#let step = (clamped / 5) | round(0)}
+              {#let boundedNow = (props.value if props.value >= 0 else 0)}
+                {#let ariaNow = (boundedNow if boundedNow <= safeMax else safeMax)}
+                  <p class="portal-gauge__label">{props.label}</p>
+                  <div
+                    class="portal-gauge__dial"
+                    data-step={step}
+                    role="meter"
+                    aria-label={props.label}
+                    aria-valuenow={ariaNow}
+                    aria-valuetext="{props.value}{props.unit}"
+                    aria-valuemin="0"
+                    aria-valuemax={safeMax}
+                  >
+                    <div class="portal-gauge__arc"></div>
+                    <p class="portal-gauge__reading">
+                      <span class="portal-gauge__value">{props.value}</span>
+                      {#if props.unit}
+                        <span class="portal-gauge__unit">{props.unit}</span>
+                      {/if}
+                    </p>
+                  </div>
+                  {#if props.subtitle}
+                    <p class="portal-gauge__subtitle">{props.subtitle}</p>
+                  {/if}
+                {/let}
+              {/let}
+            {/let}
+          {/let}
+        {/let}
+      {/let}
+    {/let}
+  </article>
+</template>
+
+<style>
+.portal-gauge {
+  padding: calc(var(--_s)*5);
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--_s)*2.5);
+  text-align: center;
+  --_gauge-color: var(--_primary);
+  --_gauge-deg: 0deg;
+}
+.portal-gauge[data-tone="success"] { --_gauge-color: var(--portal-success); }
+.portal-gauge[data-tone="warning"] { --_gauge-color: var(--portal-warning); }
+.portal-gauge[data-tone="danger"] { --_gauge-color: var(--portal-danger); }
+.portal-gauge p { margin: 0; }
+.portal-gauge__label {
+  color: var(--portal-text-muted);
+  font-size: .875rem;
+  font-weight: var(--_portal-weight-medium);
+}
+.portal-gauge__dial {
+  position: relative;
+  inline-size: 8.5rem;
+  block-size: 4.5rem;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+.portal-gauge__dial[data-step="0"] { --_gauge-deg: 0deg; }
+.portal-gauge__dial[data-step="1"] { --_gauge-deg: 9deg; }
+.portal-gauge__dial[data-step="2"] { --_gauge-deg: 18deg; }
+.portal-gauge__dial[data-step="3"] { --_gauge-deg: 27deg; }
+.portal-gauge__dial[data-step="4"] { --_gauge-deg: 36deg; }
+.portal-gauge__dial[data-step="5"] { --_gauge-deg: 45deg; }
+.portal-gauge__dial[data-step="6"] { --_gauge-deg: 54deg; }
+.portal-gauge__dial[data-step="7"] { --_gauge-deg: 63deg; }
+.portal-gauge__dial[data-step="8"] { --_gauge-deg: 72deg; }
+.portal-gauge__dial[data-step="9"] { --_gauge-deg: 81deg; }
+.portal-gauge__dial[data-step="10"] { --_gauge-deg: 90deg; }
+.portal-gauge__dial[data-step="11"] { --_gauge-deg: 99deg; }
+.portal-gauge__dial[data-step="12"] { --_gauge-deg: 108deg; }
+.portal-gauge__dial[data-step="13"] { --_gauge-deg: 117deg; }
+.portal-gauge__dial[data-step="14"] { --_gauge-deg: 126deg; }
+.portal-gauge__dial[data-step="15"] { --_gauge-deg: 135deg; }
+.portal-gauge__dial[data-step="16"] { --_gauge-deg: 144deg; }
+.portal-gauge__dial[data-step="17"] { --_gauge-deg: 153deg; }
+.portal-gauge__dial[data-step="18"] { --_gauge-deg: 162deg; }
+.portal-gauge__dial[data-step="19"] { --_gauge-deg: 171deg; }
+.portal-gauge__dial[data-step="20"] { --_gauge-deg: 180deg; }
+.portal-gauge__arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 8.5rem 8.5rem 0 0;
+  background: conic-gradient(
+    from -90deg at 50% 100%,
+    var(--_gauge-color) 0deg,
+    var(--_gauge-color) var(--_gauge-deg),
+    var(--portal-surface-muted) var(--_gauge-deg),
+    var(--portal-surface-muted) 180deg,
+    transparent 180deg
+  );
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 62%, #000 63%);
+  mask: radial-gradient(circle at 50% 100%, transparent 62%, #000 63%);
+}
+.portal-gauge__reading {
+  position: relative;
+  font-family: var(--portal-font-heading);
+  font-weight: var(--_portal-weight-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.portal-gauge__value { font-size: 1.5rem; }
+.portal-gauge__unit {
+  font-size: .875rem;
+  color: var(--portal-text-muted);
+  margin-inline-start: .125rem;
+}
+.portal-gauge__subtitle {
+  color: var(--portal-text-muted);
+  font-size: .8125rem;
+}
+</style>

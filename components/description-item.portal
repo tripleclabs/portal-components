@@ -1,15 +1,15 @@
 <props>
-  <prop name="term" type="string" required="true"/>
-  <slot name="default" required="true"/>
+  prop term: string
+  slot default
 </props>
 
 <template>
-<div class="portal-description-item">
-  <dt t:text="props.term"/>
-  <dd>
-    <ui:outlet name="default"/>
-  </dd>
-</div>
+  <div class="portal-description-item">
+    <dt>{props.term}</dt>
+    <dd>
+      <slot />
+    </dd>
+  </div>
 </template>
 
 <style>

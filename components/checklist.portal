@@ -1,0 +1,112 @@
+<props>
+  prop title: string?
+  prop subtitle: string?
+  prop completed: number?
+  prop total: number?
+  slot default
+  slot actions?
+</props>
+
+<template>
+  <section class="portal-checklist">
+    {#let safeTotal = props.total if props.total and props.total > 0 else 0}
+      {#let safeCompleted = props.completed if props.completed and props.completed > 0 else 0}
+        {#if props.title or props.subtitle or safeTotal > 0 or slots.actions}
+          <header class="portal-checklist__header">
+            <div class="portal-checklist__copy">
+              {#if props.title}
+                <h2 class="portal-checklist__title">{props.title}</h2>
+              {/if}
+              {#if props.subtitle}
+                <p class="portal-checklist__subtitle">{props.subtitle}</p>
+              {/if}
+            </div>
+            {#if safeTotal > 0}
+              <span class="portal-checklist__summary">{safeCompleted} / {safeTotal}</span>
+            {/if}
+            {#if slots.actions}
+              <div class="portal-checklist__actions">
+                <slot name="actions" />
+              </div>
+            {/if}
+          </header>
+        {/if}
+        {#if safeTotal > 0}
+          <div class="portal-checklist__progress">
+            <progress value={safeCompleted} max={safeTotal} aria-label="{props.title or 'Checklist'} progress"></progress>
+          </div>
+        {/if}
+      {/let}
+    {/let}
+    <div class="portal-checklist__items">
+      <slot />
+    </div>
+  </section>
+</template>
+
+<style>
+.portal-checklist {
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  border: 1px solid var(--_hairline);
+  border-radius: calc(var(--portal-radius)*1.5);
+  box-shadow: var(--portal-card-shadow, var(--portal-shadow-sm));
+  overflow: clip;
+}
+.portal-checklist__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--_s)*3);
+  padding: calc(var(--_s)*4) calc(var(--_s)*5);
+  border-block-end: 1px solid var(--_hairline);
+}
+.portal-checklist__copy { display: grid; gap: calc(var(--_s)*.5); }
+.portal-checklist__title {
+  margin: 0;
+  font-family: var(--portal-font-heading);
+  font-size: 1rem;
+  font-weight: var(--_portal-weight-strong);
+}
+.portal-checklist__subtitle {
+  margin: 0;
+  color: var(--portal-text-muted);
+  font-size: .8125rem;
+}
+.portal-checklist__summary {
+  font-size: .8125rem;
+  font-weight: var(--_portal-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--portal-text-muted);
+}
+.portal-checklist__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+}
+.portal-checklist__progress {
+  padding: calc(var(--_s)*2.5) calc(var(--_s)*5);
+  background: var(--_subtle);
+  border-block-end: 1px solid var(--_hairline);
+}
+.portal-checklist__progress progress {
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: .375rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--portal-surface-muted);
+}
+.portal-checklist__progress progress::-webkit-progress-bar { background: var(--portal-surface-muted); }
+.portal-checklist__progress progress::-webkit-progress-value { background: var(--portal-success); }
+.portal-checklist__progress progress::-moz-progress-bar { background: var(--portal-success); }
+.portal-checklist__items {
+  display: grid;
+  padding: calc(var(--_s)*4) calc(var(--_s)*5);
+  gap: calc(var(--_s)*3);
+}
+</style>

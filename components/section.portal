@@ -1,17 +1,19 @@
 <props>
-  <prop name="title" type="string" nullable="true"/>
-  <prop name="width" type="string" default="content" enum="content reading full"/>
-  <prop name="tone" type="string" default="default" enum="default muted"/>
-  <slot name="default" required="true"/>
+  prop title: string?
+  prop width: "content" | "reading" | "full" = "content"
+  prop tone: "default" | "muted" = "default"
+  slot default
 </props>
 
 <template>
-<section class="portal-section" t:attr-data-tone="props.tone">
-  <div class="portal-section__inner" t:attr-data-width="props.width">
-    <h2 class="portal-section__title" t:if="props.title" t:text="props.title"/>
-    <ui:outlet name="default"/>
-  </div>
-</section>
+  <section class="portal-section" data-tone={props.tone}>
+    <div class="portal-section__inner" data-width={props.width}>
+      {#if props.title}
+        <h2 class="portal-section__title">{props.title}</h2>
+      {/if}
+      <slot />
+    </div>
+  </section>
 </template>
 
 <style>

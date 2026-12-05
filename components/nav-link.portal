@@ -1,13 +1,13 @@
 <props>
-  <prop name="href" type="string" required="true"/>
-  <prop name="current" type="boolean" default="false"/>
-  <slot name="default" required="true"/>
+  prop href: string
+  prop current: bool = false
+  slot default
 </props>
 
 <template>
-<a class="portal-nav-link" t:attr-href="props.href" t:attr-aria-current="props.current ? 'page' : null">
-  <ui:outlet name="default"/>
-</a>
+  <a class="portal-nav-link" href={props.href} aria-current={"page" if props.current else null}>
+    <slot />
+  </a>
 </template>
 
 <style>

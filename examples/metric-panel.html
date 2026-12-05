@@ -1,0 +1,10 @@
+<main class="portal-theme portal-example">
+  <ui:metric-panel title="Press Hall KPIs" subtitle="Updated just now" columns="3">
+    <slot:actions>
+      <ui:button variant="secondary" size="sm">Refresh</ui:button>
+    </slot:actions>
+    <ui:stat label="Impressions" value="48,920" change="+11%" trend="up" />
+    <ui:gauge-chart label="OEE" value={79} max={100} unit="%" tone="success" />
+    <ui:sparkline-chart label="Hourly output" value="6,115" points={[52, 58, 61, 59, 64, 62]} />
+  </ui:metric-panel>
+</main>

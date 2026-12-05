@@ -1,8 +1,5 @@
 <main class="portal-theme portal-example">
   <label for="quantity-error">Quantity</label>
-  <ui:input id="quantity-error" name="quantity" value="0" t:bind-invalid="true" describedby="quantity-message">
-  </ui:input>
-  <ui:field-error id="quantity-message">
-    Enter a quantity of at least 1.
-  </ui:field-error>
+  <ui:input id="quantity-error" name="quantity" value="0" invalid={true} describedby="quantity-message" />
+  <ui:field-error id="quantity-message">Enter a quantity of at least 1.</ui:field-error>
 </main>

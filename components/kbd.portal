@@ -1,11 +1,11 @@
 <props>
-  <slot name="default" required="true"/>
+  slot default
 </props>
 
 <template>
-<kbd class="portal-kbd">
-  <ui:outlet name="default"/>
-</kbd>
+  <kbd class="portal-kbd">
+    <slot />
+  </kbd>
 </template>
 
 <style>

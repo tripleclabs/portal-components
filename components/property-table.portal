@@ -1,29 +1,29 @@
 <props>
-  <prop name="caption" type="string" required="true"/>
-  <prop name="nameLabel" type="string" default="Name"/>
-  <prop name="typeLabel" type="string" default="Type"/>
-  <prop name="requiredLabel" type="string" default="Required"/>
-  <prop name="descriptionLabel" type="string" default="Description"/>
-  <slot name="default" required="true"/>
+  prop caption: string
+  prop nameLabel: string = "Name"
+  prop typeLabel: string = "Type"
+  prop requiredLabel: string = "Required"
+  prop descriptionLabel: string = "Description"
+  slot default
 </props>
 
 <template>
-<div class="portal-table-wrap" tabindex="0" role="region" t:attr-aria-label="props.caption">
-  <table class="portal-table portal-property-table">
-    <caption t:text="props.caption"/>
-    <thead>
-      <tr>
-        <th scope="col" t:text="props.nameLabel"/>
-        <th scope="col" t:text="props.typeLabel"/>
-        <th scope="col" t:text="props.requiredLabel"/>
-        <th scope="col" t:text="props.descriptionLabel"/>
-      </tr>
-    </thead>
-    <tbody>
-      <ui:outlet name="default"/>
-    </tbody>
-  </table>
-</div>
+  <div class="portal-table-wrap" tabindex="0" role="region" aria-label={props.caption}>
+    <table class="portal-table portal-property-table">
+      <caption>{props.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{props.nameLabel}</th>
+          <th scope="col">{props.typeLabel}</th>
+          <th scope="col">{props.requiredLabel}</th>
+          <th scope="col">{props.descriptionLabel}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <slot />
+      </tbody>
+    </table>
+  </div>
 </template>
 
 <style>

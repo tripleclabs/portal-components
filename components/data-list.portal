@@ -1,0 +1,148 @@
+<props>
+  prop title: string?
+  prop subtitle: string?
+  prop count: string?
+  prop divided: bool = true
+  prop empty: bool = false
+  prop emptyTitle: string = "Nothing to display"
+  prop emptyDescription: string?
+  slot default?
+  slot toolbar?
+  slot actions?
+  slot empty?
+  slot footer?
+</props>
+
+<template>
+  <section class="portal-data-list" data-divided={props.divided}>
+    {#if props.title or props.subtitle or props.count or slots.actions}
+      <header class="portal-data-list__header">
+        <div class="portal-data-list__heading">
+          <div class="portal-data-list__title-row">
+            {#if props.title}
+              <h2 class="portal-data-list__title">{props.title}</h2>
+            {/if}
+            {#if props.count}
+              <span class="portal-data-list__count">{props.count}</span>
+            {/if}
+          </div>
+          {#if props.subtitle}
+            <p class="portal-data-list__subtitle">{props.subtitle}</p>
+          {/if}
+        </div>
+        {#if slots.actions}
+          <div class="portal-data-list__actions">
+            <slot name="actions" />
+          </div>
+        {/if}
+      </header>
+    {/if}
+    {#if slots.toolbar}
+      <div class="portal-data-list__toolbar">
+        <slot name="toolbar" />
+      </div>
+    {/if}
+    {#if props.empty}
+      <div class="portal-data-list__empty">
+        {#if slots.empty}
+          <slot name="empty" />
+        {:else}
+          <p class="portal-data-list__empty-title">{props.emptyTitle}</p>
+          {#if props.emptyDescription}
+            <p class="portal-data-list__empty-desc">{props.emptyDescription}</p>
+          {/if}
+        {/if}
+      </div>
+    {:else}
+      <div class="portal-data-list__items">
+        <slot />
+      </div>
+    {/if}
+    {#if slots.footer}
+      <footer class="portal-data-list__footer">
+        <slot name="footer" />
+      </footer>
+    {/if}
+  </section>
+</template>
+
+<style>
+.portal-data-list {
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  border: 1px solid var(--_hairline);
+  border-radius: calc(var(--portal-radius)*1.5);
+  box-shadow: var(--portal-card-shadow, var(--portal-shadow-sm));
+  overflow: clip;
+}
+.portal-data-list__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--_s)*3);
+  padding: calc(var(--_s)*4.5) calc(var(--_s)*5);
+  border-block-end: 1px solid var(--_hairline);
+}
+.portal-data-list__heading { display: grid; gap: calc(var(--_s)*.5); }
+.portal-data-list__title-row { display: flex; align-items: center; gap: calc(var(--_s)*2); }
+.portal-data-list__title {
+  margin: 0;
+  font-family: var(--portal-font-heading);
+  font-size: 1.0625rem;
+  font-weight: var(--_portal-weight-strong);
+}
+.portal-data-list__count {
+  font-size: .75rem;
+  font-weight: var(--_portal-weight-medium);
+  font-variant-numeric: tabular-nums;
+  padding: .125rem .5rem;
+  border-radius: 999px;
+  background: var(--portal-surface-muted);
+  color: var(--portal-text-muted);
+}
+.portal-data-list__subtitle {
+  margin: 0;
+  color: var(--portal-text-muted);
+  font-size: .8125rem;
+}
+.portal-data-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+}
+.portal-data-list__toolbar {
+  padding: calc(var(--_s)*3.5) calc(var(--_s)*5);
+  border-block-end: 1px solid var(--_hairline);
+  background: var(--_subtle);
+}
+.portal-data-list__items {
+  display: grid;
+}
+.portal-data-list[data-divided="true"] .portal-data-list__items > * + * {
+  border-block-start: 1px solid var(--_hairline);
+}
+.portal-data-list[data-divided="false"] .portal-data-list__items {
+  padding: calc(var(--_s)*3);
+  gap: calc(var(--_s)*2.5);
+}
+.portal-data-list__empty {
+  padding: calc(var(--_s)*8) calc(var(--_s)*5);
+  text-align: center;
+}
+.portal-data-list__empty-title {
+  margin: 0;
+  font-weight: var(--_portal-weight-strong);
+}
+.portal-data-list__empty-desc {
+  margin: calc(var(--_s)*1.5) 0 0;
+  color: var(--portal-text-muted);
+  font-size: .875rem;
+}
+.portal-data-list__footer {
+  padding: calc(var(--_s)*3.5) calc(var(--_s)*5);
+  border-block-start: 1px solid var(--_hairline);
+  background: var(--_subtle);
+}
+</style>

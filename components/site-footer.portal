@@ -1,19 +1,21 @@
 <props>
-  <slot name="default" required="true"/>
-  <slot name="legal"/>
+  slot default
+  slot legal?
 </props>
 
 <template>
-<footer class="portal-site-footer">
-  <div class="portal-site-footer__inner">
-    <div class="portal-site-footer__content">
-      <ui:outlet name="default"/>
+  <footer class="portal-site-footer">
+    <div class="portal-site-footer__inner">
+      <div class="portal-site-footer__content">
+        <slot />
+      </div>
+      {#if slots.legal}
+        <div class="portal-site-footer__legal">
+          <slot name="legal" />
+        </div>
+      {/if}
     </div>
-    <div class="portal-site-footer__legal" t:if="slots.legal">
-      <ui:outlet name="legal"/>
-    </div>
-  </div>
-</footer>
+  </footer>
 </template>
 
 <style>

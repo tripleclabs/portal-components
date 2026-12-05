@@ -1,0 +1,97 @@
+<props>
+  prop label: string?
+  prop swatches: array = []
+  prop size: "sm" | "md" | "lg" = "md"
+  slot default?
+</props>
+
+<template>
+  <section class="portal-swatch-set" data-size={props.size}>
+    {#if props.label}
+      <p class="portal-swatch-set__label">{props.label}</p>
+    {/if}
+    {#if (props.swatches | length) > 0 or slots.default}
+      <ul class="portal-swatch-set__list" role="list">
+        {#each props.swatches as swatch}
+          <li class="portal-swatch-set__item">
+            <span class="portal-swatch-set__chip" data-tone={swatch.tone or "neutral"} aria-hidden="true"></span>
+            <span class="portal-swatch-set__text">
+              <span class="portal-swatch-set__name">{swatch.name}</span>
+              {#if swatch.code or swatch.hex}
+                <span class="portal-swatch-set__code">{swatch.code or swatch.hex}</span>
+              {/if}
+            </span>
+          </li>
+        {/each}
+        {#if slots.default}
+          <slot />
+        {/if}
+      </ul>
+    {/if}
+  </section>
+</template>
+
+<style>
+.portal-swatch-set {
+  display: grid;
+  gap: calc(var(--_s)*2.5);
+}
+.portal-swatch-set__label {
+  margin: 0;
+  font-size: .8125rem;
+  font-weight: var(--_portal-weight-medium);
+  color: var(--portal-text-muted);
+}
+.portal-swatch-set__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--_s)*2.5);
+}
+.portal-swatch-set__item {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+  padding: calc(var(--_s)*1.5) calc(var(--_s)*2.5);
+  border: 1px solid var(--_hairline);
+  border-radius: var(--portal-radius);
+  background: var(--portal-surface);
+}
+.portal-swatch-set__chip {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  border: 1px solid color-mix(in oklab, var(--portal-text) 18%, transparent);
+  background: var(--portal-surface-muted);
+}
+.portal-swatch-set__chip[data-tone="cyan"] { background: #00a3e0; }
+.portal-swatch-set__chip[data-tone="magenta"] { background: #e4007c; }
+.portal-swatch-set__chip[data-tone="yellow"] { background: #ffd100; }
+.portal-swatch-set__chip[data-tone="black"] { background: #18181b; }
+.portal-swatch-set__chip[data-tone="white"] { background: #ffffff; }
+.portal-swatch-set__chip[data-tone="red"] { background: #dc2626; }
+.portal-swatch-set__chip[data-tone="orange"] { background: #ea580c; }
+.portal-swatch-set__chip[data-tone="amber"] { background: #d97706; }
+.portal-swatch-set__chip[data-tone="green"] { background: #16a34a; }
+.portal-swatch-set__chip[data-tone="teal"] { background: #0d9488; }
+.portal-swatch-set__chip[data-tone="blue"] { background: #2563eb; }
+.portal-swatch-set__chip[data-tone="indigo"] { background: #4f46e5; }
+.portal-swatch-set__chip[data-tone="purple"] { background: #9333ea; }
+.portal-swatch-set__chip[data-tone="pink"] { background: #db2777; }
+.portal-swatch-set__chip[data-tone="primary"] { background: var(--_primary); }
+.portal-swatch-set__chip[data-tone="success"] { background: var(--portal-success); }
+.portal-swatch-set__chip[data-tone="warning"] { background: var(--portal-warning); }
+.portal-swatch-set__chip[data-tone="danger"] { background: var(--portal-danger); }
+.portal-swatch-set[data-size="sm"] .portal-swatch-set__chip { inline-size: 1rem; block-size: 1rem; }
+.portal-swatch-set[data-size="lg"] .portal-swatch-set__chip { inline-size: 1.875rem; block-size: 1.875rem; }
+.portal-swatch-set__text { display: grid; line-height: 1.2; }
+.portal-swatch-set__name { font-size: .8125rem; font-weight: var(--_portal-weight-medium); }
+.portal-swatch-set__code {
+  font-size: .75rem;
+  font-family: var(--portal-font-mono);
+  color: var(--portal-text-muted);
+}
+</style>

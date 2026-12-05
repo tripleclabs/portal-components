@@ -1,6 +1,6 @@
 <main class="portal-theme portal-example">
   <ui:page-header title="Order PF-1042" description="Placed on 3 November by Amira Hassan. Proof approved, now in production.">
-    <ui:fill name="breadcrumbs">
+    <slot:breadcrumbs>
       <ui:breadcrumbs>
         <li>
           <a href="#orders">Orders</a>
@@ -9,14 +9,14 @@
           <span aria-current="page">PF-1042</span>
         </li>
       </ui:breadcrumbs>
-    </ui:fill>
-    <ui:fill name="actions">
+    </slot:breadcrumbs>
+    <slot:actions>
       <ui:button variant="secondary">
-        <ui:icon name="download" size="sm"/>
+        <ui:icon name="download" size="sm" />
         Invoice
       </ui:button>
       <ui:button>Reorder</ui:button>
-    </ui:fill>
+    </slot:actions>
   </ui:page-header>
-  <ui:page-header title="Hochglanzveredelte Premiumvisitenkartenbestellung 400gsm" description="Ein sehr langer Titel bricht sauber um, ohne die Seite seitlich zu verschieben."/>
+  <ui:page-header title="Hochglanzveredelte Premiumvisitenkartenbestellung 400gsm" description="Ein sehr langer Titel bricht sauber um, ohne die Seite seitlich zu verschieben." />
 </main>

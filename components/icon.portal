@@ -1,11 +1,11 @@
 <props>
-  <prop name="name" type="string" required="true" enum="arrow-left arrow-right arrow-up-right check chevron-down chevron-left chevron-right chevron-up circle-alert circle-check circle-help clock copy credit-card download external-link eye eye-off file file-text info key-round layers log-out mail map-pin menu minus package plus printer receipt search settings shopping-cart truck upload user x zap"/>
-  <prop name="label" type="string" nullable="true"/>
-  <prop name="size" type="string" default="md" enum="sm md lg"/>
+  prop name: "arrow-left" | "arrow-right" | "arrow-up-right" | "check" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-alert" | "circle-check" | "circle-help" | "clock" | "copy" | "credit-card" | "download" | "external-link" | "eye" | "eye-off" | "file" | "file-text" | "info" | "key-round" | "layers" | "log-out" | "mail" | "map-pin" | "menu" | "minus" | "package" | "plus" | "printer" | "receipt" | "search" | "settings" | "shopping-cart" | "truck" | "upload" | "user" | "x" | "zap"
+  prop label: string?
+  prop size: "sm" | "md" | "lg" = "md"
 </props>
 
 <template>
-<span class="portal-icon" t:attr-data-icon="props.name" t:attr-data-size="props.size" t:attr-role="props.label ? 'img' : null" t:attr-aria-label="props.label ? props.label : null" t:attr-aria-hidden="props.label ? null : 'true'"/>
+  <span class="portal-icon" data-icon={props.name} data-size={props.size} role={"img" if props.label else null} aria-label={props.label if props.label else null} aria-hidden={null if props.label else "true"}></span>
 </template>
 
 <style>

@@ -1,0 +1,90 @@
+<props>
+  prop title: string?
+  prop description: string?
+  prop columns: "2" | "3" | "4" | "auto" = "auto"
+  slot default
+  slot actions?
+</props>
+
+<template>
+  <section class="portal-metric-group" data-columns={props.columns}>
+    {#if props.title or props.description or slots.actions}
+      <header class="portal-metric-group__head">
+        <div class="portal-metric-group__copy">
+          {#if props.title}
+            <h2 class="portal-metric-group__title">{props.title}</h2>
+          {/if}
+          {#if props.description}
+            <p class="portal-metric-group__desc">{props.description}</p>
+          {/if}
+        </div>
+        {#if slots.actions}
+          <div class="portal-metric-group__actions">
+            <slot name="actions" />
+          </div>
+        {/if}
+      </header>
+    {/if}
+    <div class="portal-metric-group__grid">
+      <slot />
+    </div>
+  </section>
+</template>
+
+<style>
+.portal-metric-group {
+  display: grid;
+  gap: calc(var(--_s)*4);
+}
+.portal-metric-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--_s)*3);
+}
+.portal-metric-group__copy { display: grid; gap: calc(var(--_s)*1); }
+.portal-metric-group__title {
+  margin: 0;
+  font-family: var(--portal-font-heading);
+  font-size: 1.125rem;
+  font-weight: var(--_portal-weight-strong);
+}
+.portal-metric-group__desc {
+  margin: 0;
+  color: var(--portal-text-muted);
+  font-size: .875rem;
+}
+.portal-metric-group__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+}
+.portal-metric-group__grid {
+  display: grid;
+  gap: calc(var(--_s)*4);
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+}
+.portal-metric-group[data-columns="2"] .portal-metric-group__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.portal-metric-group[data-columns="3"] .portal-metric-group__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.portal-metric-group[data-columns="4"] .portal-metric-group__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 48rem) {
+  .portal-metric-group[data-columns="3"] .portal-metric-group__grid,
+  .portal-metric-group[data-columns="4"] .portal-metric-group__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 30rem) {
+  .portal-metric-group .portal-metric-group__grid,
+  .portal-metric-group[data-columns] .portal-metric-group__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

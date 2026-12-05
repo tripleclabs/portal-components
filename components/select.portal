@@ -1,18 +1,18 @@
 <props>
-  <prop name="id" type="string" required="true"/>
-  <prop name="name" type="string" required="true"/>
-  <prop name="disabled" type="boolean" default="false"/>
-  <prop name="required" type="boolean" default="false"/>
-  <prop name="invalid" type="boolean" default="false"/>
-  <prop name="describedby" type="string" nullable="true"/>
-  <prop name="autocomplete" type="string" nullable="true"/>
-  <slot name="default" required="true"/>
+  prop id: string
+  prop name: string
+  prop disabled: bool = false
+  prop required: bool = false
+  prop invalid: bool = false
+  prop describedby: string?
+  prop autocomplete: string?
+  slot default
 </props>
 
 <template>
-<select class="portal-select" t:attr-id="props.id" t:attr-name="props.name" t:attr-disabled="props.disabled" t:attr-required="props.required" t:attr-aria-invalid="props.invalid" t:attr-aria-describedby="props.describedby" t:attr-autocomplete="props.autocomplete">
-  <ui:outlet name="default"/>
-</select>
+  <select class="portal-select" id={props.id} name={props.name} disabled={props.disabled} required={props.required} aria-invalid={props.invalid} aria-describedby={props.describedby} autocomplete={props.autocomplete}>
+    <slot />
+  </select>
 </template>
 
 <style>

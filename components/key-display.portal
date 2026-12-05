@@ -1,26 +1,26 @@
 <props>
-  <prop name="label" type="string" required="true"/>
-  <prop name="value" type="string" required="true"/>
-  <prop name="masked" type="string" required="true"/>
-  <prop name="copyLabel" type="string" default="Copy"/>
-  <prop name="copiedMessage" type="string" default="Copied"/>
+  prop label: string
+  prop value: string
+  prop masked: string
+  prop copyLabel: string = "Copy"
+  prop copiedMessage: string = "Copied"
 </props>
 
 <template>
-<div class="portal-key-display" data-portal-behavior="copy" role="group" t:attr-aria-labelledby="component.id | append:'-label'">
-  <span class="portal-label" t:attr-id="component.id | append:'-label'" t:text="props.label"/>
-  <div class="portal-key-display__row">
-    <ui:icon name="key-round" size="sm"/>
-    <code class="portal-key-display__masked" dir="ltr" t:text="props.masked"/>
-    <span data-portal-copy-source="" hidden="hidden" t:text="props.value"/>
-    <button type="button" class="portal-copy" data-portal-command="copy" data-portal-enhanced-only="" hidden="hidden">
-      <ui:icon name="copy" size="sm"/>
-      <ui:icon name="check" size="sm"/>
-      <span t:text="props.copyLabel"/>
-    </button>
-    <span data-portal-copied-text="" hidden="hidden" t:text="props.copiedMessage"/>
+  <div class="portal-key-display" @behavior="copy" role="group" aria-labelledby={component.id ~ "-label"}>
+    <span class="portal-label" id={component.id ~ "-label"}>{props.label}</span>
+    <div class="portal-key-display__row">
+      <ui:icon name="key-round" size="sm" />
+      <code class="portal-key-display__masked" dir="ltr">{props.masked}</code>
+      <span data-portal-copy-source hidden>{props.value}</span>
+      <button type="button" class="portal-copy" data-portal-command="copy" data-portal-enhanced-only hidden>
+        <ui:icon name="copy" size="sm" />
+        <ui:icon name="check" size="sm" />
+        <span>{props.copyLabel}</span>
+      </button>
+      <span data-portal-copied-text="" hidden>{props.copiedMessage}</span>
+    </div>
   </div>
-</div>
 </template>
 
 <style>

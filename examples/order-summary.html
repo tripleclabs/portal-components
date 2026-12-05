@@ -5,9 +5,9 @@
       <ui:description-item term="Delivery">£7.00</ui:description-item>
       <ui:description-item term="VAT (20%)">£9.80</ui:description-item>
     </ui:description-list>
-    <ui:fill name="actions">
-      <ui:button t:bind-disabled="true">Place order</ui:button>
+    <slot:actions>
+      <ui:button disabled={true}>Place order</ui:button>
       <ui:link href="#basket">Back to basket</ui:link>
-    </ui:fill>
+    </slot:actions>
   </ui:order-summary>
 </main>

@@ -1,13 +1,13 @@
 <props>
-  <prop name="variant" type="string" default="neutral" enum="neutral primary success warning danger"/>
-  <prop name="dot" type="boolean" default="false"/>
-  <slot name="default" required="true"/>
+  prop variant: "neutral" | "primary" | "success" | "warning" | "danger" = "neutral"
+  prop dot: bool = false
+  slot default
 </props>
 
 <template>
-<span class="portal-badge" t:attr-data-variant="props.variant" t:attr-data-dot="props.dot ? 'true' : null">
-  <ui:outlet name="default"/>
-</span>
+  <span class="portal-badge" data-variant={props.variant} data-dot={"true" if props.dot else null}>
+    <slot />
+  </span>
 </template>
 
 <style>

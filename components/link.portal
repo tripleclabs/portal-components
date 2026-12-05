@@ -1,14 +1,14 @@
 <props>
-  <prop name="href" type="string" required="true"/>
-  <prop name="variant" type="string" default="text" enum="text button"/>
-  <prop name="label" type="string" nullable="true"/>
-  <slot name="default" required="true"/>
+  prop href: string
+  prop variant: "text" | "button" = "text"
+  prop label: string?
+  slot default
 </props>
 
 <template>
-<a class="portal-link" t:attr-href="props.href" t:attr-data-variant="props.variant" t:attr-aria-label="props.label">
-  <ui:outlet name="default"/>
-</a>
+  <a class="portal-link" href={props.href} data-variant={props.variant} aria-label={props.label}>
+    <slot />
+  </a>
 </template>
 
 <style>

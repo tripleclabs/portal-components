@@ -1,14 +1,14 @@
 <props>
-  <prop name="value" type="number" default="0"/>
-  <prop name="max" type="number" default="100"/>
-  <prop name="label" type="string" required="true"/>
+  prop value: number = 0
+  prop max: number = 100
+  prop label: string
 </props>
 
 <template>
-<label class="portal-progress">
-  <span t:text="props.label"/>
-  <progress t:attr-value="props.value" t:attr-max="props.max"/>
-</label>
+  <label class="portal-progress">
+    <span>{props.label}</span>
+    <progress value={props.value} max={props.max}></progress>
+  </label>
 </template>
 
 <style>

@@ -1,19 +1,21 @@
 <props>
-  <prop name="title" type="string" required="true"/>
-  <slot name="default"/>
-  <slot name="actions"/>
+  prop title: string
+  slot default?
+  slot actions?
 </props>
 
 <template>
-<section class="portal-empty-state">
-  <h2 t:text="props.title"/>
-  <div>
-    <ui:outlet name="default"/>
-  </div>
-  <div t:if="slots.actions">
-    <ui:outlet name="actions"/>
-  </div>
-</section>
+  <section class="portal-empty-state">
+    <h2>{props.title}</h2>
+    <div>
+      <slot />
+    </div>
+    {#if slots.actions}
+      <div>
+        <slot name="actions" />
+      </div>
+    {/if}
+  </section>
 </template>
 
 <style>

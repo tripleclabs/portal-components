@@ -1,23 +1,23 @@
 <props>
-  <prop name="id" type="string" required="true"/>
-  <prop name="name" type="string" required="true"/>
-  <prop name="value" type="string" default=""/>
-  <prop name="disabled" type="boolean" default="false"/>
-  <prop name="required" type="boolean" default="false"/>
-  <prop name="invalid" type="boolean" default="false"/>
-  <prop name="describedby" type="string" nullable="true"/>
-  <prop name="autocomplete" type="string" nullable="true"/>
-  <prop name="type" type="string" default="text" enum="text email tel url number password search date time datetime-local month week color range"/>
-  <prop name="placeholder" type="string" nullable="true"/>
-  <prop name="readonly" type="boolean" default="false"/>
-  <prop name="inputmode" type="string" nullable="true"/>
-  <prop name="min" type="string" nullable="true"/>
-  <prop name="max" type="string" nullable="true"/>
-  <prop name="step" type="string" nullable="true"/>
+  prop id: string
+  prop name: string
+  prop value: string = ""
+  prop disabled: bool = false
+  prop required: bool = false
+  prop invalid: bool = false
+  prop describedby: string?
+  prop autocomplete: string?
+  prop type: "text" | "email" | "tel" | "url" | "number" | "password" | "search" | "date" | "time" | "datetime-local" | "month" | "week" | "color" | "range" = "text"
+  prop placeholder: string?
+  prop readonly: bool = false
+  prop inputmode: string?
+  prop min: string?
+  prop max: string?
+  prop step: string?
 </props>
 
 <template>
-<input class="portal-input" t:attr-id="props.id" t:attr-name="props.name" t:attr-type="props.type" t:attr-value="props.value" t:attr-placeholder="props.placeholder" t:attr-disabled="props.disabled" t:attr-required="props.required" t:attr-readonly="props.readonly" t:attr-aria-invalid="props.invalid" t:attr-aria-describedby="props.describedby" t:attr-autocomplete="props.autocomplete" t:attr-inputmode="props.inputmode" t:attr-min="props.min" t:attr-max="props.max" t:attr-step="props.step"/>
+  <input class="portal-input" id={props.id} name={props.name} type={props.type} value={props.value} placeholder={props.placeholder} disabled={props.disabled} required={props.required} readonly={props.readonly} aria-invalid={props.invalid} aria-describedby={props.describedby} autocomplete={props.autocomplete} inputmode={props.inputmode} min={props.min} max={props.max} step={props.step} />
 </template>
 
 <style>

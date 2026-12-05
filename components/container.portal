@@ -1,12 +1,12 @@
 <props>
-  <prop name="width" type="string" default="default" enum="default reading full"/>
-  <slot name="default" required="true"/>
+  prop width: "default" | "reading" | "full" = "default"
+  slot default
 </props>
 
 <template>
-<div class="portal-container" t:attr-data-width="props.width">
-  <ui:outlet name="default"/>
-</div>
+  <div class="portal-container" data-width={props.width}>
+    <slot />
+  </div>
 </template>
 
 <style>

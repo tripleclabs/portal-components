@@ -1,15 +1,17 @@
 <props>
-  <prop name="name" type="string" required="true"/>
-  <prop name="initials" type="string" required="true"/>
-  <prop name="src" type="string" nullable="true"/>
-  <prop name="size" type="string" default="md" enum="sm md lg"/>
+  prop name: string
+  prop initials: string
+  prop src: string?
+  prop size: "sm" | "md" | "lg" = "md"
 </props>
 
 <template>
-<span class="portal-avatar" role="img" t:attr-aria-label="props.name" t:attr-data-size="props.size">
-  <span aria-hidden="true" t:text="props.initials"/>
-  <img t:if="props.src" t:attr-src="props.src" alt=""/>
-</span>
+  <span class="portal-avatar" role="img" aria-label={props.name} data-size={props.size}>
+    <span aria-hidden="true">{props.initials}</span>
+    {#if props.src}
+      <img src={props.src} alt="" />
+    {/if}
+  </span>
 </template>
 
 <style>

@@ -1,45 +1,56 @@
 <props>
-  <prop name="title" type="string" required="true"/>
-  <prop name="detail" type="string" nullable="true"/>
-  <prop name="quantity" type="string" nullable="true"/>
-  <prop name="total" type="string" required="true"/>
-  <prop name="line" type="object" nullable="true" description="The basket line this row edits. With it, the row shows a quantity control and Update and Remove buttons, handled by the site's `basket` library.">
-    <prop name="id" type="string" required="true"/>
-    <prop name="quantity" type="integer" required="true"/>
-  </prop>
-  <prop name="quantityLabel" type="string" default="Quantity"/>
-  <prop name="updateLabel" type="string" default="Update"/>
-  <prop name="removeLabel" type="string" default="Remove"/>
-  <slot name="media"/>
-  <slot name="actions"/>
+  prop title: string
+  prop detail: string?
+  prop quantity: string?
+  prop total: string
+  # The basket line this row edits. With it, the row shows a quantity control and Update and Remove buttons, handled by the site's `basket` library.
+  prop line: {
+    id: string
+    quantity: int
+  }?
+  prop quantityLabel: string = "Quantity"
+  prop updateLabel: string = "Update"
+  prop removeLabel: string = "Remove"
+  slot media?
+  slot actions?
 </props>
 
 <template>
-<article class="portal-basket-line">
-  <div class="portal-basket-line__media" t:if="slots.media">
-    <ui:outlet name="media"/>
-  </div>
-  <div class="portal-basket-line__main">
-    <h3 class="portal-basket-line__title" t:text="props.title"/>
-    <p class="portal-basket-line__detail" t:if="props.detail" t:text="props.detail"/>
-    <p class="portal-basket-line__detail" t:if="props.quantity" t:text="props.quantity"/>
-    <div class="portal-basket-line__actions" t:if="slots.actions">
-      <ui:outlet name="actions"/>
+  <article class="portal-basket-line">
+    {#if slots.media}
+      <div class="portal-basket-line__media">
+        <slot name="media" />
+      </div>
+    {/if}
+    <div class="portal-basket-line__main">
+      <h3 class="portal-basket-line__title">{props.title}</h3>
+      {#if props.detail}
+        <p class="portal-basket-line__detail">{props.detail}</p>
+      {/if}
+      {#if props.quantity}
+        <p class="portal-basket-line__detail">{props.quantity}</p>
+      {/if}
+      {#if slots.actions}
+        <div class="portal-basket-line__actions">
+          <slot name="actions" />
+        </div>
+      {/if}
+      {#if props.line}
+        <div class="portal-basket-line__edit">
+          <ui:quantity-input id={component.id ~ "-quantity"} name="quantity" label={props.quantityLabel} value={props.line.quantity} />
+          <button class="portal-button" data-variant="secondary" data-size="sm" on:click={update({ lineId: props.line.id })}>
+            <span>{props.updateLabel}</span>
+            <span class="portal-visually-hidden">{props.title}</span>
+          </button>
+          <button class="portal-button" data-variant="ghost" data-size="sm" on:click={remove({ lineId: props.line.id })}>
+            <span>{props.removeLabel}</span>
+            <span class="portal-visually-hidden">{props.title}</span>
+          </button>
+        </div>
+      {/if}
     </div>
-    <div class="portal-basket-line__edit" t:if="props.line">
-      <ui:quantity-input t:bind-id="component.id | append:'-quantity'" name="quantity" t:bind-label="props.quantityLabel" t:bind-value="props.line.quantity"/>
-      <button class="portal-button" data-variant="secondary" data-size="sm" t:click="update({ lineId = props.line.id })">
-        <span t:text="props.updateLabel"/>
-        <span class="portal-visually-hidden" t:text="props.title"/>
-      </button>
-      <button class="portal-button" data-variant="ghost" data-size="sm" t:click="remove({ lineId = props.line.id })">
-        <span t:text="props.removeLabel"/>
-        <span class="portal-visually-hidden" t:text="props.title"/>
-      </button>
-    </div>
-  </div>
-  <p class="portal-basket-line__total" t:text="props.total"/>
-</article>
+    <p class="portal-basket-line__total">{props.total}</p>
+  </article>
 </template>
 
 <style>
@@ -54,7 +65,7 @@
 .portal-basket-line__edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(var(--_s)*2); margin-block-start: calc(var(--_s)*3); }
 </style>
 
-<server security="privileged"><![CDATA[
+<server privileged>
 -- Update and Remove change the visitor's basket through the site's own
 -- `basket` library, which owns the basket and checks that the line is this
 -- visitor's: the signed lineId only proves which row was clicked.
@@ -70,4 +81,4 @@ function exports.remove(props: Props, input: { lineId: string }): ComponentResul
   ctx.script.load("basket").remove(input.lineId)
   return {}
 end
-]]></server>
+</server>

@@ -1,0 +1,34 @@
+<props>
+  prop label: string = "Actions"
+  prop align: "start" | "end" | "between" = "start"
+  prop compact: bool = false
+  slot default
+</props>
+
+<template>
+  <div
+    class="portal-action-group"
+    role="group"
+    aria-label={props.label}
+    data-align={props.align}
+    data-compact={props.compact}
+  >
+    <slot />
+  </div>
+</template>
+
+<style>
+.portal-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2.5);
+}
+.portal-action-group[data-align="end"] { justify-content: flex-end; }
+.portal-action-group[data-align="between"] { justify-content: space-between; }
+.portal-action-group[data-compact="true"] { gap: calc(var(--_s)*1.5); }
+.portal-action-group form {
+  display: inline-flex;
+  margin: 0;
+}
+</style>

@@ -1,19 +1,21 @@
 <props>
-  <prop name="method" type="string" required="true" enum="GET POST PUT PATCH DELETE"/>
-  <prop name="path" type="string" required="true"/>
-  <prop name="summary" type="string" nullable="true"/>
-  <slot name="default"/>
+  prop method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
+  prop path: string
+  prop summary: string?
+  slot default?
 </props>
 
 <template>
-<section class="portal-endpoint" t:attr-data-method="props.method">
-  <h3 class="portal-endpoint__title">
-    <span class="portal-endpoint__method" t:text="props.method"/>
-    <code dir="ltr" t:text="props.path"/>
-  </h3>
-  <p class="portal-endpoint__summary" t:if="props.summary" t:text="props.summary"/>
-  <ui:outlet name="default"/>
-</section>
+  <section class="portal-endpoint" data-method={props.method}>
+    <h3 class="portal-endpoint__title">
+      <span class="portal-endpoint__method">{props.method}</span>
+      <code dir="ltr">{props.path}</code>
+    </h3>
+    {#if props.summary}
+      <p class="portal-endpoint__summary">{props.summary}</p>
+    {/if}
+    <slot />
+  </section>
 </template>
 
 <style>

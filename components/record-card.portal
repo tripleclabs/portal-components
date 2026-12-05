@@ -1,0 +1,111 @@
+<props>
+  prop title: string
+  prop subtitle: string?
+  prop meta: string?
+  prop badge: string?
+  prop badgeVariant: "neutral" | "primary" | "success" | "warning" | "danger" = "neutral"
+  prop href: string?
+  prop active: bool = false
+  slot default?
+  slot trailing?
+</props>
+
+<template>
+  <article class="portal-record-card" data-active={props.active}>
+    <div class="portal-record-card__inner">
+      <div class="portal-record-card__main">
+        <div class="portal-record-card__top">
+          {#if props.href}
+            <a
+              class="portal-record-card__link"
+              href={props.href}
+              aria-current={"true" if props.active else null}
+            >{props.title}</a>
+          {:else}
+            <span class="portal-record-card__title">{props.title}</span>
+          {/if}
+          {#if props.badge}
+            <ui:badge variant={props.badgeVariant}>{props.badge}</ui:badge>
+          {/if}
+        </div>
+        {#if props.subtitle}
+          <p class="portal-record-card__subtitle">{props.subtitle}</p>
+        {/if}
+        {#if props.meta}
+          <p class="portal-record-card__meta">{props.meta}</p>
+        {/if}
+        {#if slots.default}
+          <div class="portal-record-card__body"><slot /></div>
+        {/if}
+      </div>
+      {#if slots.trailing}
+        <div class="portal-record-card__trailing"><slot name="trailing" /></div>
+      {/if}
+    </div>
+  </article>
+</template>
+
+<style>
+.portal-record-card {
+  position: relative;
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  transition: background var(--portal-motion);
+}
+.portal-record-card[data-active="true"] {
+  background: color-mix(in oklab, var(--_primary) 8%, var(--portal-surface));
+  box-shadow: inset 3px 0 0 var(--_primary);
+}
+.portal-record-card__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--_s)*3);
+  padding: calc(var(--_s)*3.5) calc(var(--_s)*4.5);
+}
+.portal-record-card__main {
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  display: grid;
+  gap: calc(var(--_s)*1);
+}
+.portal-record-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+}
+.portal-record-card__title,
+.portal-record-card__link {
+  font-weight: var(--_portal-weight-strong);
+  font-size: .9375rem;
+  line-height: 1.3;
+  color: inherit;
+  text-decoration: none;
+}
+.portal-record-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.portal-record-card:not([data-active="true"]):has(.portal-record-card__link:hover) {
+  background: var(--_subtle);
+}
+.portal-record-card__link:focus-visible {
+  outline: 2px solid var(--_primary);
+  outline-offset: 2px;
+}
+.portal-record-card__subtitle,
+.portal-record-card__meta {
+  margin: 0;
+  font-size: .8125rem;
+  color: var(--portal-text-muted);
+  overflow-wrap: anywhere;
+}
+.portal-record-card__meta {
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.portal-record-card__body { position: relative; z-index: 1; margin-block-start: calc(var(--_s)*1); }
+.portal-record-card__trailing { position: relative; z-index: 1; flex: 0 0 auto; }
+</style>

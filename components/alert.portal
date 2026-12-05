@@ -1,22 +1,26 @@
 <props>
-  <prop name="variant" type="string" default="info" enum="info success warning danger"/>
-  <slot name="default" required="true"/>
-  <slot name="title"/>
-  <slot name="actions"/>
+  prop variant: "info" | "success" | "warning" | "danger" = "info"
+  slot default
+  slot title?
+  slot actions?
 </props>
 
 <template>
-<aside class="portal-alert" t:attr-data-variant="props.variant">
-  <div class="portal-alert__title" t:if="slots.title">
-    <ui:outlet name="title"/>
-  </div>
-  <div>
-    <ui:outlet name="default"/>
-  </div>
-  <div t:if="slots.actions">
-    <ui:outlet name="actions"/>
-  </div>
-</aside>
+  <aside class="portal-alert" data-variant={props.variant}>
+    {#if slots.title}
+      <div class="portal-alert__title">
+        <slot name="title" />
+      </div>
+    {/if}
+    <div>
+      <slot />
+    </div>
+    {#if slots.actions}
+      <div>
+        <slot name="actions" />
+      </div>
+    {/if}
+  </aside>
 </template>
 
 <style>

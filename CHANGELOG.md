@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-12-05
 
+- Migrated all single-file `.portal` components and examples to Portal v2 HTML5 + CococoJinja templates (`{#if}`, `{#each}`, `{expr}`, concise typed `<props>`, `on:click`/`on:change`, `@live`, `<slot>`).
+- Added 12 higher-order operational & Workspace components (bringing the bundled library to 72 components): `action-group`, `checklist`, `data-list`, `data-table`, `filter-bar`, `gauge-chart`, `master-detail`, `metric-group`, `metric-panel`, `record-card`, `sparkline-chart`, and `swatch-set`.
 - Added the `internal-default` preset (`data-preset="internal-default"`) in light and dark modes with compact workbench defaults (`6px` radius, `.875` density, `100%` content width, flattened shadows, and `@media (pointer: coarse)` 44px minimum touch targets) for Console embedding.
+- Cut over showcase HTML generation to the unified `portal-engine` WASM/Rust renderer (`cococo-surface-plugin.wasm`).
 - `basket-line` and `buy-now` (their `<server>` comments, the `basket-line` `line` prop description and the catalogue's accessibility notes) name the site's `basket` and `checkout` libraries, not `lib/basket.lua` and `lib/checkout.lua`: a library is a part of the site document, loaded by name. The 0.4.0 notes below are left as released.
 
 ## 0.4.1 — 2026-11-11

@@ -1,14 +1,14 @@
 <props>
-  <prop name="title" type="string" default="Please check your details"/>
-  <prop name="id" type="string" default="form-errors"/>
-  <slot name="default" required="true"/>
+  prop title: string = "Please check your details"
+  prop id: string = "form-errors"
+  slot default
 </props>
 
 <template>
-<section class="portal-error-summary" tabindex="-1" t:attr-id="props.id" aria-label="Validation errors">
-  <h2 t:text="props.title"/>
-  <ui:outlet name="default"/>
-</section>
+  <section class="portal-error-summary" tabindex="-1" id={props.id} aria-label="Validation errors">
+    <h2>{props.title}</h2>
+    <slot />
+  </section>
 </template>
 
 <style>

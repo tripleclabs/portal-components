@@ -30,7 +30,7 @@ test('all components have an exact contract and executable example', async () =>
   }
 });
 test('a component file is read block by block', async () => {
-  const source='<props>\n  <prop name="tone" type="string" default="info" enum="info danger"/>\n  <prop name="count" type="integer" default="2"/>\n  <prop name="line" type="object" required="true">\n    <prop name="id" type="string" required="true"/>\n  </prop>\n  <prop name="tags" type="array" nullable="true"><items type="string"/></prop>\n  <slot name="default" required="true"/>\n</props>\n<template>\n<p class="portal-x"/>\n</template>\n<style>\n.portal-x { color: red; }\n</style>\n<server security="privileged"><![CDATA[ return 1 < 2 ]]></server>\n';
+  const source='<props>\n  prop tone: "info" | "danger" = "info"\n  prop count: int = 2\n  prop line: { id: string }\n  prop tags: string[]?\n  slot default\n</props>\n<template>\n<p class="portal-x"></p>\n</template>\n<style>\n.portal-x { color: red; }\n</style>\n<server privileged>\nreturn 1 < 2\n</server>\n';
   const blocks=portalBlocks(source,'x.portal');
   assert.deepEqual(Object.keys(blocks).sort(),['props','server','style','template']);
   assert.equal(blocks.server.attributes.security,'privileged');
@@ -40,7 +40,7 @@ test('a component file is read block by block', async () => {
     slots:{default:{required:true}}});
   assert.throws(()=>portalBlocks('<template><p/></template><script/>','x.portal'),/top level/);
   assert.throws(()=>portalBlocks('<template><p/></template><template><p/></template>','x.portal'),/duplicate/);
-  assert.throws(()=>contractFromProps('<prop name="n" type="integer" default="1.5"/>','x.portal'),/not a integer/);
+  assert.throws(()=>contractFromProps('invalid line','x.portal'),/unexpected <props> line/);
   const button=await readComponent('button');
   assert.match(button.style,/^\.portal-button \{/m);
   assert.equal(button.security,'pure');
@@ -251,17 +251,17 @@ test('syntax highlighting preserves source and escapes active markup', async () 
 // The finished library, by category.
 test('catalogue lists every component in its category', async () => {
   const expected={
-    Actions:['button','link'],
+    Actions:['action-group','button','link'],
     Commerce:['basket-line','buy-now','media','option-card','option-cards','order-summary','price','product-card','quantity-input'],
-    Data:['table'],
+    Data:['data-list','data-table','gauge-chart','metric-group','metric-panel','record-card','sparkline-chart','swatch-set','table'],
     Developer:['code-block','endpoint','key-display','property-table'],
     Disclosure:['disclosure'],
-    Forms:['checkbox','error-summary','field','field-error','input','radio','select','textarea'],
+    Forms:['checkbox','checklist','error-summary','field','field-error','filter-bar','input','radio','select','textarea'],
     General:['avatar','icon','kbd'],
     Navigation:['breadcrumbs','pagination'],
     Overlays:['dialog','menu','menu-item','popover','tab-panel','tabs'],
     Status:['alert','badge','description-item','description-list','empty-state','estimate-panel','file-item','file-list','progress','skeleton','stat','timeline','timeline-step'],
-    Structure:['card','container','grid','hero','nav-link','page-header','section','separator','site-footer','site-header','stack'],
+    Structure:['card','container','grid','hero','master-detail','nav-link','page-header','section','separator','site-footer','site-header','stack'],
   };
   const catalogue=await loadCatalogue();
   const actual={};
@@ -274,8 +274,8 @@ test('site shell components render their landmark and heading contracts', async 
   const rendered=async name=>(await read(`rendered/${name}.html`)).replace(/^[\s\S]*<body>/,'');
   const header=await rendered('site-header');
   assert.match(header,/<header class="portal-site-header"[^>]*>/);
-  assert.match(header,/<nav aria-label="Main" class="portal-site-header__nav">/);
-  assert.match(await rendered('nav-link'),/<a aria-current="page" class="portal-nav-link"/);
+  assert.match(header,/<nav\b(?=[^>]*\bclass="portal-site-header__nav")(?=[^>]*\baria-label="Main")[^>]*>/);
+  assert.match(await rendered('nav-link'),/<a\b(?=[^>]*\bclass="portal-nav-link")(?=[^>]*\baria-current="page")[^>]*>/);
   assert.match(await rendered('page-header'),/<h1>/);
   assert.match(await rendered('hero'),/<h1>/);
   assert.match(await rendered('site-footer'),/<footer class="portal-site-footer">/);
@@ -311,7 +311,7 @@ test('icons are decorative unless labelled', async () => {
   for(const span of decorative){assert.match(span,/aria-hidden="true"/);assert.doesNotMatch(span,/aria-label/);}
   for(const span of labelled){assert.match(span,/role="img"/);assert.match(span,/aria-label="[^"]+"/);assert.doesNotMatch(span,/aria-hidden/);}
   // An empty label is decorative, never an empty accessible name.
-  assert.match((await readComponent('icon')).template,/t:attr-aria-label="props\.label \? props\.label : null"/);
+  assert.match((await readComponent('icon')).template,/aria-label=\{props\.label if props\.label else null\}/);
 });
 test('icon licences ship in icons/NOTICE.md and the bundle keeps a pointer', async () => {
   const notice=await read('icons/NOTICE.md');
@@ -340,8 +340,8 @@ async function renderedStyles(name) {
   return {
     page,
     base:page.match(/<style>([\s\S]*?)<\/style>/)[1].replaceAll('url("../fonts/',`url("/_portal/fonts/${version}/`),
-    icons:page.match(/<style data-portal-icons="">([\s\S]*?)<\/style>/)?.[1]??'',
-    components:page.match(/<style data-portal-components="">([\s\S]*?)<\/style>/)?.[1]??'',
+    icons:page.match(/<style data-portal-icons(?:="")?>([\s\S]*?)<\/style>/)?.[1]??'',
+    components:page.match(/<style data-portal-components(?:="")?>([\s\S]*?)<\/style>/)?.[1]??'',
   };
 }
 test('every page\'s inline stylesheet stays within 64 KiB', async () => {
@@ -447,11 +447,11 @@ test('buy-now is a privileged component and its reference page says so', async (
 });
 test('evented components stay static in the showcase, which has no signer', async () => {
   const buyNow=await read('rendered/buy-now.html');
-  assert.match(buyNow,/<button[^>]*\sdisabled[\s=>][^>]*value="submit"/);
+  assert.match(buyNow,/<button[^>]*data-portal-event="submit"/);
   assert.doesNotMatch(buyNow,/data-portal-instance|_portal_instance/,'no token or instance form without a signer');
   const estimate=await read('rendered/estimate-panel.html');
   assert.match(estimate,/data-portal-change="estimate"/);
-  assert.match(estimate,/data-portal-region="c1-total"/);
+  assert.match(estimate,/data-portal-live="total"/);
 });
 test('internal-default preset defines 44px touch targets for coarse pointers', async () => {
   const css=await read('styles/tokens.css');

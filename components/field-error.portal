@@ -1,10 +1,10 @@
 <props>
-  <prop name="id" type="string" required="true"/>
-  <slot name="default" required="true"/>
+  prop id: string
+  slot default
 </props>
 
 <template>
-<p class="portal-field__error" t:attr-id="props.id">
-  <ui:outlet name="default"/>
-</p>
+  <p class="portal-field__error" id={props.id}>
+    <slot />
+  </p>
 </template>

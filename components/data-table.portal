@@ -1,0 +1,170 @@
+<props>
+  prop title: string?
+  prop subtitle: string?
+  prop count: string?
+  prop empty: bool = false
+  prop emptyTitle: string = "No records found"
+  prop emptyDescription: string?
+  prop dense: bool = false
+  slot default?
+  slot toolbar?
+  slot actions?
+  slot empty?
+  slot footer?
+</props>
+
+<template>
+  <section class="portal-data-table" data-dense={props.dense}>
+    {#if props.title or props.subtitle or props.count or slots.actions}
+      <header class="portal-data-table__header">
+        <div class="portal-data-table__heading">
+          <div class="portal-data-table__title-row">
+            {#if props.title}
+              <h2 class="portal-data-table__title">{props.title}</h2>
+            {/if}
+            {#if props.count}
+              <span class="portal-data-table__count">{props.count}</span>
+            {/if}
+          </div>
+          {#if props.subtitle}
+            <p class="portal-data-table__subtitle">{props.subtitle}</p>
+          {/if}
+        </div>
+        {#if slots.actions}
+          <div class="portal-data-table__actions">
+            <slot name="actions" />
+          </div>
+        {/if}
+      </header>
+    {/if}
+    {#if slots.toolbar}
+      <div class="portal-data-table__toolbar">
+        <slot name="toolbar" />
+      </div>
+    {/if}
+    {#if props.empty}
+      <div class="portal-data-table__empty">
+        {#if slots.empty}
+          <slot name="empty" />
+        {:else}
+          <p class="portal-data-table__empty-title">{props.emptyTitle}</p>
+          {#if props.emptyDescription}
+            <p class="portal-data-table__empty-desc">{props.emptyDescription}</p>
+          {/if}
+        {/if}
+      </div>
+    {:else}
+      <div class="portal-data-table__scroll">
+        <slot />
+      </div>
+    {/if}
+    {#if slots.footer}
+      <footer class="portal-data-table__footer">
+        <slot name="footer" />
+      </footer>
+    {/if}
+  </section>
+</template>
+
+<style>
+.portal-data-table {
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  border: 1px solid var(--_hairline);
+  border-radius: calc(var(--portal-radius)*1.5);
+  box-shadow: var(--portal-card-shadow, var(--portal-shadow-sm));
+  overflow: clip;
+}
+.portal-data-table__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--_s)*3);
+  padding: calc(var(--_s)*4.5) calc(var(--_s)*5.5);
+  border-block-end: 1px solid var(--_hairline);
+}
+.portal-data-table__heading { display: grid; gap: calc(var(--_s)*.5); }
+.portal-data-table__title-row { display: flex; align-items: center; gap: calc(var(--_s)*2); }
+.portal-data-table__title {
+  margin: 0;
+  font-family: var(--portal-font-heading);
+  font-size: 1.0625rem;
+  font-weight: var(--_portal-weight-strong);
+}
+.portal-data-table__count {
+  font-size: .75rem;
+  font-weight: var(--_portal-weight-medium);
+  font-variant-numeric: tabular-nums;
+  padding: .125rem .5rem;
+  border-radius: 999px;
+  background: var(--portal-surface-muted);
+  color: var(--portal-text-muted);
+}
+.portal-data-table__subtitle {
+  margin: 0;
+  color: var(--portal-text-muted);
+  font-size: .8125rem;
+}
+.portal-data-table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+}
+.portal-data-table__toolbar {
+  padding: calc(var(--_s)*3.5) calc(var(--_s)*5.5);
+  border-block-end: 1px solid var(--_hairline);
+  background: var(--_subtle);
+}
+.portal-data-table__scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.portal-data-table__scroll table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+.portal-data-table__scroll th {
+  text-align: start;
+  font-size: .75rem;
+  font-weight: var(--_portal-weight-strong);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--portal-text-muted);
+  background: var(--_subtle);
+  padding: calc(var(--_s)*3) calc(var(--_s)*4);
+  border-block-end: 1px solid var(--_hairline);
+  white-space: nowrap;
+}
+.portal-data-table__scroll td {
+  padding: calc(var(--_s)*3.25) calc(var(--_s)*4);
+  border-block-end: 1px solid var(--_hairline);
+  vertical-align: middle;
+}
+.portal-data-table__scroll tbody tr:last-child td { border-block-end: 0; }
+.portal-data-table__scroll tbody tr:hover { background: var(--_subtle); }
+.portal-data-table[data-dense="true"] .portal-data-table__scroll th,
+.portal-data-table[data-dense="true"] .portal-data-table__scroll td {
+  padding: calc(var(--_s)*2) calc(var(--_s)*3);
+}
+.portal-data-table__empty {
+  padding: calc(var(--_s)*9) calc(var(--_s)*6);
+  text-align: center;
+}
+.portal-data-table__empty-title {
+  margin: 0;
+  font-weight: var(--_portal-weight-strong);
+}
+.portal-data-table__empty-desc {
+  margin: calc(var(--_s)*1.5) 0 0;
+  color: var(--portal-text-muted);
+  font-size: .875rem;
+}
+.portal-data-table__footer {
+  padding: calc(var(--_s)*3.5) calc(var(--_s)*5.5);
+  border-block-start: 1px solid var(--_hairline);
+  background: var(--_subtle);
+}
+</style>

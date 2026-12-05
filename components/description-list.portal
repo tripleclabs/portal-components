@@ -1,12 +1,12 @@
 <props>
-  <prop name="layout" type="string" default="stacked" enum="stacked inline"/>
-  <slot name="default" required="true"/>
+  prop layout: "stacked" | "inline" = "stacked"
+  slot default
 </props>
 
 <template>
-<dl class="portal-description-list" t:attr-data-layout="props.layout">
-  <ui:outlet name="default"/>
-</dl>
+  <dl class="portal-description-list" data-layout={props.layout}>
+    <slot />
+  </dl>
 </template>
 
 <style>

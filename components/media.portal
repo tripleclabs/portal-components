@@ -1,14 +1,14 @@
 <props>
-  <prop name="src" type="string" required="true"/>
-  <prop name="alt" type="string" required="true"/>
-  <prop name="ratio" type="string" default="4/3" enum="1/1 4/3 3/2 16/9"/>
-  <prop name="fit" type="string" default="cover" enum="cover contain"/>
+  prop src: string
+  prop alt: string
+  prop ratio: "1/1" | "4/3" | "3/2" | "16/9" = "4/3"
+  prop fit: "cover" | "contain" = "cover"
 </props>
 
 <template>
-<div class="portal-media" t:attr-data-ratio="props.ratio" t:attr-data-fit="props.fit">
-  <img t:attr-src="props.src" t:attr-alt="props.alt" loading="lazy" decoding="async"/>
-</div>
+  <div class="portal-media" data-ratio={props.ratio} data-fit={props.fit}>
+    <img src={props.src} alt={props.alt} loading="lazy" decoding="async" />
+  </div>
 </template>
 
 <style>

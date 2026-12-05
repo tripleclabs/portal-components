@@ -1,33 +1,35 @@
 <props>
-  <prop name="id" type="string" required="true"/>
-  <prop name="title" type="string" required="true"/>
-  <prop name="triggerVariant" type="string" default="secondary" enum="primary secondary ghost"/>
-  <prop name="closeLabel" type="string" default="Close"/>
-  <slot name="trigger" required="true"/>
-  <slot name="default" required="true"/>
-  <slot name="footer"/>
+  prop id: string
+  prop title: string
+  prop triggerVariant: "primary" | "secondary" | "ghost" = "secondary"
+  prop closeLabel: string = "Close"
+  slot trigger
+  slot default
+  slot footer?
 </props>
 
 <template>
-<div class="portal-dialog" data-portal-behavior="dialog">
-  <button type="button" class="portal-button" data-portal-command="open" command="show-modal" data-portal-enhanced-only="" hidden="hidden" t:attr-commandfor="props.id" t:attr-data-variant="props.triggerVariant">
-    <ui:outlet name="trigger"/>
-  </button>
-  <dialog class="portal-dialog__panel" t:attr-id="props.id" t:attr-aria-labelledby="props.id | append:'-title'">
-    <header class="portal-dialog__header">
-      <h2 t:attr-id="props.id | append:'-title'" t:text="props.title"/>
-      <button type="button" class="portal-dialog__close" data-portal-command="close" command="close" t:attr-commandfor="props.id" t:attr-aria-label="props.closeLabel">
-        <ui:icon name="x"/>
-      </button>
-    </header>
-    <div class="portal-dialog__body">
-      <ui:outlet name="default"/>
-    </div>
-    <footer class="portal-dialog__footer" t:if="slots.footer">
-      <ui:outlet name="footer"/>
-    </footer>
-  </dialog>
-</div>
+  <div class="portal-dialog" @behavior="dialog">
+    <button type="button" class="portal-button" data-portal-command="open" command="show-modal" data-portal-enhanced-only hidden commandfor={props.id} data-variant={props.triggerVariant}>
+      <slot name="trigger" />
+    </button>
+    <dialog class="portal-dialog__panel" id={props.id} aria-labelledby={props.id ~ "-title"}>
+      <header class="portal-dialog__header">
+        <h2 id={props.id ~ "-title"}>{props.title}</h2>
+        <button type="button" class="portal-dialog__close" data-portal-command="close" command="close" commandfor={props.id} aria-label={props.closeLabel}>
+          <ui:icon name="x" />
+        </button>
+      </header>
+      <div class="portal-dialog__body">
+        <slot />
+      </div>
+      {#if slots.footer}
+        <footer class="portal-dialog__footer">
+          <slot name="footer" />
+        </footer>
+      {/if}
+    </dialog>
+  </div>
 </template>
 
 <style>

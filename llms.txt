@@ -1,6 +1,6 @@
 # Portal Components
 
-> Ownable DataXML presentation components; Lua remains page/server-side.
+> Ownable HTML5 + CococoJinja presentation components; Lua remains page/server-side.
 
 - [Authoring instructions](LLM.md)
 - [Complete LLM reference](llms-full.txt)

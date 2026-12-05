@@ -1,25 +1,29 @@
 <props>
-  <prop name="sticky" type="boolean" default="false"/>
-  <prop name="navLabel" type="string" default="Main"/>
-  <slot name="brand" required="true"/>
-  <slot name="nav"/>
-  <slot name="actions"/>
+  prop sticky: bool = false
+  prop navLabel: string = "Main"
+  slot brand
+  slot nav?
+  slot actions?
 </props>
 
 <template>
-<header class="portal-site-header" t:attr-data-sticky="props.sticky ? 'true' : null">
-  <div class="portal-site-header__inner">
-    <div class="portal-site-header__brand">
-      <ui:outlet name="brand"/>
+  <header class="portal-site-header" data-sticky={"true" if props.sticky else null}>
+    <div class="portal-site-header__inner">
+      <div class="portal-site-header__brand">
+        <slot name="brand" />
+      </div>
+      {#if slots.nav}
+        <nav class="portal-site-header__nav" aria-label={props.navLabel}>
+          <slot name="nav" />
+        </nav>
+      {/if}
+      {#if slots.actions}
+        <div class="portal-site-header__actions">
+          <slot name="actions" />
+        </div>
+      {/if}
     </div>
-    <nav class="portal-site-header__nav" t:if="slots.nav" t:attr-aria-label="props.navLabel">
-      <ui:outlet name="nav"/>
-    </nav>
-    <div class="portal-site-header__actions" t:if="slots.actions">
-      <ui:outlet name="actions"/>
-    </div>
-  </div>
-</header>
+  </header>
 </template>
 
 <style>

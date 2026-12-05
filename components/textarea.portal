@@ -1,19 +1,19 @@
 <props>
-  <prop name="id" type="string" required="true"/>
-  <prop name="name" type="string" required="true"/>
-  <prop name="value" type="string" default=""/>
-  <prop name="disabled" type="boolean" default="false"/>
-  <prop name="required" type="boolean" default="false"/>
-  <prop name="invalid" type="boolean" default="false"/>
-  <prop name="describedby" type="string" nullable="true"/>
-  <prop name="autocomplete" type="string" nullable="true"/>
-  <prop name="rows" type="number" default="4"/>
-  <prop name="placeholder" type="string" nullable="true"/>
-  <prop name="readonly" type="boolean" default="false"/>
+  prop id: string
+  prop name: string
+  prop value: string = ""
+  prop disabled: bool = false
+  prop required: bool = false
+  prop invalid: bool = false
+  prop describedby: string?
+  prop autocomplete: string?
+  prop rows: number = 4
+  prop placeholder: string?
+  prop readonly: bool = false
 </props>
 
 <template>
-<textarea class="portal-textarea" t:attr-id="props.id" t:attr-name="props.name" t:attr-rows="props.rows" t:attr-placeholder="props.placeholder" t:attr-disabled="props.disabled" t:attr-required="props.required" t:attr-readonly="props.readonly" t:attr-aria-invalid="props.invalid" t:attr-aria-describedby="props.describedby" t:attr-autocomplete="props.autocomplete" t:text="props.value"/>
+  <textarea class="portal-textarea" id={props.id} name={props.name} rows={props.rows} placeholder={props.placeholder} disabled={props.disabled} required={props.required} readonly={props.readonly} aria-invalid={props.invalid} aria-describedby={props.describedby} autocomplete={props.autocomplete}>{props.value}</textarea>
 </template>
 
 <style>

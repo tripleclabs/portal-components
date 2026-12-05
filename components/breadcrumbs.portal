@@ -1,14 +1,14 @@
 <props>
-  <prop name="label" type="string" default="Breadcrumb"/>
-  <slot name="default" required="true"/>
+  prop label: string = "Breadcrumb"
+  slot default
 </props>
 
 <template>
-<nav class="portal-breadcrumbs" t:attr-aria-label="props.label">
-  <ol>
-    <ui:outlet name="default"/>
-  </ol>
-</nav>
+  <nav class="portal-breadcrumbs" aria-label={props.label}>
+    <ol>
+      <slot />
+    </ol>
+  </nav>
 </template>
 
 <style>

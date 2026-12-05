@@ -1,14 +1,14 @@
 <props>
-  <prop name="id" type="string" required="true"/>
-  <prop name="title" type="string" required="true"/>
-  <slot name="default" required="true"/>
+  prop id: string
+  prop title: string
+  slot default
 </props>
 
 <template>
-<section class="portal-tab-panel" data-portal-panel="" t:attr-id="props.id">
-  <h3 class="portal-tab-panel__title" t:text="props.title"/>
-  <ui:outlet name="default"/>
-</section>
+  <section class="portal-tab-panel" data-portal-panel id={props.id}>
+    <h3 class="portal-tab-panel__title">{props.title}</h3>
+    <slot />
+  </section>
 </template>
 
 <style>

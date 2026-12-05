@@ -1,0 +1,105 @@
+<props>
+  prop label: string
+  prop value: string?
+  prop change: string?
+  prop trend: "up" | "down" | "flat"?
+  prop tone: "neutral" | "primary" | "success" | "warning" | "danger" = "primary"
+  prop points: array = []
+</props>
+
+<template>
+  <article class="portal-sparkline portal-panel" data-tone={props.tone}>
+    {#let count = props.points | length}
+      <header class="portal-sparkline__head">
+        <p class="portal-sparkline__label">{props.label}</p>
+        {#if props.change}
+          <span class="portal-sparkline__change" data-trend={props.trend}>{props.change}</span>
+        {/if}
+      </header>
+      {#if props.value}
+        <p class="portal-sparkline__value">{props.value}</p>
+      {/if}
+      {#if count > 0}
+        {#let peak = props.points | max}
+          {#let denom = peak if peak and peak > 0 else 1}
+            <div class="portal-sparkline__chart" role="img" aria-label="{props.label} trend ({count} points)">
+              {#each props.points as point}
+                {#let clamped = point if point > 0 else 0}
+                  {#let bucket = ((clamped / denom) * 10) | round(0)}
+                    <span class="portal-sparkline__bar" data-level={bucket} title="{point}"></span>
+                  {/let}
+                {/let}
+              {/each}
+            </div>
+          {/let}
+        {/let}
+      {/if}
+    {/let}
+  </article>
+</template>
+
+<style>
+.portal-sparkline {
+  padding: calc(var(--_s)*5);
+  display: grid;
+  gap: calc(var(--_s)*2.5);
+  --_spark-color: var(--_primary);
+}
+.portal-sparkline[data-tone="neutral"] { --_spark-color: var(--portal-text-muted); }
+.portal-sparkline[data-tone="success"] { --_spark-color: var(--portal-success); }
+.portal-sparkline[data-tone="warning"] { --_spark-color: var(--portal-warning); }
+.portal-sparkline[data-tone="danger"] { --_spark-color: var(--portal-danger); }
+.portal-sparkline p { margin: 0; }
+.portal-sparkline__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--_s)*2);
+}
+.portal-sparkline__label {
+  color: var(--portal-text-muted);
+  font-size: .875rem;
+}
+.portal-sparkline__value {
+  font-family: var(--portal-font-heading);
+  font-size: 1.625rem;
+  font-weight: var(--_portal-weight-strong);
+  letter-spacing: var(--_portal-heading-tracking);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.portal-sparkline__change {
+  font-size: .8125rem;
+  font-weight: var(--_portal-weight-medium);
+  color: var(--portal-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.portal-sparkline__change[data-trend="up"] { color: color-mix(in oklab, var(--portal-success) 75%, var(--portal-text)); }
+.portal-sparkline__change[data-trend="down"] { color: color-mix(in oklab, var(--portal-danger) 75%, var(--portal-text)); }
+.portal-sparkline__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  block-size: 2.75rem;
+  padding-block-start: 2px;
+}
+.portal-sparkline__bar {
+  flex: 1 1 0;
+  min-inline-size: 3px;
+  block-size: 10%;
+  border-radius: 2px 2px 1px 1px;
+  background: color-mix(in oklab, var(--_spark-color) 70%, transparent);
+}
+.portal-sparkline__bar:last-child { background: var(--_spark-color); }
+.portal-sparkline__bar[data-level="0"] { block-size: 8%; }
+.portal-sparkline__bar[data-level="1"] { block-size: 14%; }
+.portal-sparkline__bar[data-level="2"] { block-size: 22%; }
+.portal-sparkline__bar[data-level="3"] { block-size: 32%; }
+.portal-sparkline__bar[data-level="4"] { block-size: 42%; }
+.portal-sparkline__bar[data-level="5"] { block-size: 52%; }
+.portal-sparkline__bar[data-level="6"] { block-size: 62%; }
+.portal-sparkline__bar[data-level="7"] { block-size: 72%; }
+.portal-sparkline__bar[data-level="8"] { block-size: 82%; }
+.portal-sparkline__bar[data-level="9"] { block-size: 92%; }
+.portal-sparkline__bar[data-level="10"] { block-size: 100%; }
+</style>

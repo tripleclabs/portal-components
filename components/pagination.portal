@@ -1,14 +1,14 @@
 <props>
-  <prop name="label" type="string" default="Pagination"/>
-  <slot name="default" required="true"/>
+  prop label: string = "Pagination"
+  slot default
 </props>
 
 <template>
-<nav class="portal-pagination" t:attr-aria-label="props.label">
-  <ul>
-    <ui:outlet name="default"/>
-  </ul>
-</nav>
+  <nav class="portal-pagination" aria-label={props.label}>
+    <ul>
+      <slot />
+    </ul>
+  </nav>
 </template>
 
 <style>

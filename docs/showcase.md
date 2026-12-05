@@ -3,7 +3,7 @@
 The static documentation is an explorer, not an alternative Portal runtime. Each component page includes the actual Swift-rendered output in a separate-document iframe preview, exact source, props/slots and accessibility notes. The default examples contain no private customer data or Lua business calls.
 
 1. Edit the component files (`components/*.portal`) and examples in platform’s authoritative `packages/portal-components` directory. This public repository is a generated mirror.
-2. Run the platform's `scripts/render-portal-components.sh --authored --write`. It builds the host's minified base stylesheet (tokens and shared foundations, icons and layouts; each component's own CSS stays in its `.portal` file) and runs the `portal-showcase-render` executable, which compiles and renders with production PortalSiteKit, producing `rendered/*.html` and `rendered/manifest.json`.
+2. Run the platform's `python3 scripts/render-portal-components.py --authored --write`. It builds the host's minified base stylesheet (tokens and shared foundations, icons and layouts; each component's own CSS stays in its `.portal` file) and runs the unified `portal-engine` WASM/Rust showcase renderer, producing `rendered/*.html` and `rendered/manifest.json`.
 3. Run `pnpm run docs`, `pnpm run check`, `pnpm test`, and `pnpm run build`.
 4. Run browser checks against the built site; inspect normal/dark/branded themes and mobile presentation.
 5. Review the source and generated HTML diff, export the allowlisted public files and publish the mirror after validation.

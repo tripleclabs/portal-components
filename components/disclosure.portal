@@ -1,18 +1,18 @@
 <props>
-  <prop name="open" type="boolean" default="false"/>
-  <slot name="summary" required="true"/>
-  <slot name="default" required="true"/>
+  prop open: bool = false
+  slot summary
+  slot default
 </props>
 
 <template>
-<details class="portal-disclosure" t:attr-open="props.open">
-  <summary>
-    <ui:outlet name="summary"/>
-  </summary>
-  <div class="portal-disclosure__body">
-    <ui:outlet name="default"/>
-  </div>
-</details>
+  <details class="portal-disclosure" open={props.open}>
+    <summary>
+      <slot name="summary" />
+    </summary>
+    <div class="portal-disclosure__body">
+      <slot />
+    </div>
+  </details>
 </template>
 
 <style>

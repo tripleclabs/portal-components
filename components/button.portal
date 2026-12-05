@@ -1,17 +1,17 @@
 <props>
-  <prop name="type" type="string" default="button" enum="button submit reset"/>
-  <prop name="variant" type="string" default="primary" enum="primary secondary ghost danger"/>
-  <prop name="size" type="string" default="md" enum="sm md lg"/>
-  <prop name="disabled" type="boolean" default="false"/>
-  <prop name="name" type="string" nullable="true"/>
-  <prop name="value" type="string" nullable="true"/>
-  <slot name="default" required="true"/>
+  prop type: "button" | "submit" | "reset" = "button"
+  prop variant: "primary" | "secondary" | "ghost" | "danger" = "primary"
+  prop size: "sm" | "md" | "lg" = "md"
+  prop disabled: bool = false
+  prop name: string?
+  prop value: string?
+  slot default
 </props>
 
 <template>
-<button class="portal-button" t:attr-type="props.type" t:attr-data-variant="props.variant" t:attr-data-size="props.size" t:attr-disabled="props.disabled" t:attr-name="props.name" t:attr-value="props.value">
-  <ui:outlet name="default"/>
-</button>
+  <button class="portal-button" type={props.type} data-variant={props.variant} data-size={props.size} disabled={props.disabled} name={props.name} value={props.value}>
+    <slot />
+  </button>
 </template>
 
 <style>

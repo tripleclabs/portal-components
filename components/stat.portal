@@ -1,20 +1,24 @@
 <props>
-  <prop name="label" type="string" required="true"/>
-  <prop name="value" type="string" required="true"/>
-  <prop name="change" type="string" nullable="true"/>
-  <prop name="trend" type="string" enum="up down flat" nullable="true"/>
+  prop label: string
+  prop value: string
+  prop change: string?
+  prop trend: "up" | "down" | "flat"?
 </props>
 
 <template>
-<div class="portal-stat portal-panel">
-  <p class="portal-stat__label" t:text="props.label"/>
-  <p class="portal-stat__value" t:text="props.value"/>
-  <p class="portal-stat__change" t:if="props.change" t:attr-data-trend="props.trend">
-    <ui:icon name="arrow-up-right" size="sm" t:if="props.trend"/>
-    <ui:icon name="arrow-right" size="sm" t:if="props.trend"/>
-    <span t:text="props.change"/>
-  </p>
-</div>
+  <div class="portal-stat portal-panel">
+    <p class="portal-stat__label">{props.label}</p>
+    <p class="portal-stat__value">{props.value}</p>
+    {#if props.change}
+      <p class="portal-stat__change" data-trend={props.trend}>
+        {#if props.trend}
+          <ui:icon name="arrow-up-right" size="sm" />
+          <ui:icon name="arrow-right" size="sm" />
+        {/if}
+        <span>{props.change}</span>
+      </p>
+    {/if}
+  </div>
 </template>
 
 <style>
@@ -25,7 +29,7 @@
 .portal-stat__change { display: flex; align-items: center; gap: .25rem; font-size: .8125rem; font-weight: var(--_portal-weight-medium); }
 .portal-stat__change[data-trend="up"] { color: color-mix(in oklab, var(--portal-success) 75%, var(--portal-text)); }
 .portal-stat__change[data-trend="down"] { color: color-mix(in oklab, var(--portal-danger) 75%, var(--portal-text)); }
-/* t:if is truthiness-only, so both arrows render and the trend picks one. */
+/* Both arrows render when trend is set and CSS selects the active arrow by data-trend. */
 .portal-stat__change[data-trend="flat"] [data-icon="arrow-up-right"], .portal-stat__change:not([data-trend="flat"]) [data-icon="arrow-right"] { display: none; }
 .portal-stat__change[data-trend="down"] .portal-icon { scale: 1 -1; }
 </style>

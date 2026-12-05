@@ -1,9 +1,9 @@
 {
   "name": "@wearecococo/portal-components",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "Ownable DataXML components and design tokens for server-rendered portals",
+  "description": "Ownable HTML5 + CococoJinja components and design tokens for server-rendered portals",
   "license": "MIT",
   "engines": {
     "node": ">=22"

@@ -1,6 +1,6 @@
 {
   "name": "@wearecococo/portal-components",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "contractVersion": 1,
   "license": "MIT",
   "components": [
@@ -602,6 +602,126 @@
       "example": "examples/kbd.html",
       "rendered": "rendered/kbd.html",
       "accessibility": "Uses the native kbd element. Write key names out in full where they are ambiguous (for example \"Ctrl\"), and never make a shortcut the only way to do something.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "sparkline-chart",
+      "category": "Data",
+      "description": "Compact inline trend sparkline card with headline metric and optional delta.",
+      "source": "components/sparkline-chart.portal",
+      "example": "examples/sparkline-chart.html",
+      "rendered": "rendered/sparkline-chart.html",
+      "accessibility": "Exposes role=\"img\" and a descriptive aria-label summarizing the metric and point count; pair with numeric value text so screen readers do not rely on bar heights alone.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "gauge-chart",
+      "category": "Data",
+      "description": "Semicircular meter gauge displaying a bounded ratio or percentage.",
+      "source": "components/gauge-chart.portal",
+      "example": "examples/gauge-chart.html",
+      "rendered": "rendered/gauge-chart.html",
+      "accessibility": "Uses role=\"meter\" with aria-valuenow, aria-valuemin, aria-valuemax and visible numeric reading.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "metric-group",
+      "category": "Data",
+      "description": "Responsive KPI metric grid with optional section title, description and header actions.",
+      "source": "components/metric-group.portal",
+      "example": "examples/metric-group.html",
+      "rendered": "rendered/metric-group.html",
+      "accessibility": "Preserves natural DOM order for keyboard and screen-reader traversal across metric cards.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "metric-panel",
+      "category": "Data",
+      "description": "Titled operational KPI panel combining header actions, metric grid and optional detail band.",
+      "source": "components/metric-panel.portal",
+      "example": "examples/metric-panel.html",
+      "rendered": "rendered/metric-panel.html",
+      "accessibility": "Uses semantic section/header landmarks; keep actions as real buttons or links.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "data-table",
+      "category": "Data",
+      "description": "Operational table panel with header, count badge, toolbar, responsive scroll wrapper, empty state and footer.",
+      "source": "components/data-table.portal",
+      "example": "examples/data-table.html",
+      "rendered": "rendered/data-table.html",
+      "accessibility": "Use semantic table markup with thead, th scope attributes and clear column headers inside the default slot.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "data-list",
+      "category": "Data",
+      "description": "Operational record list panel with header, count badge, toolbar, empty state and footer.",
+      "source": "components/data-list.portal",
+      "example": "examples/data-list.html",
+      "rendered": "rendered/data-list.html",
+      "accessibility": "Pair with record-card or semantic links/buttons inside the default slot; empty state renders clear text when no records exist.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "filter-bar",
+      "category": "Forms",
+      "description": "Standardized GET search and filter toolbar with optional custom filter controls and reset link.",
+      "source": "components/filter-bar.portal",
+      "example": "examples/filter-bar.html",
+      "rendered": "rendered/filter-bar.html",
+      "accessibility": "Uses a native GET form with role=\"search\", labelled search input and explicit submit/reset controls.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "master-detail",
+      "category": "Structure",
+      "description": "Two-pane operational split layout with master list and detail workspace that stacks on narrow viewports.",
+      "source": "components/master-detail.portal",
+      "example": "examples/master-detail.html",
+      "rendered": "rendered/master-detail.html",
+      "accessibility": "Master pane precedes detail pane in DOM order for predictable keyboard navigation.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "record-card",
+      "category": "Data",
+      "description": "Compact selectable record summary card with title, subtitle, metadata, status badge and optional link.",
+      "source": "components/record-card.portal",
+      "example": "examples/record-card.html",
+      "rendered": "rendered/record-card.html",
+      "accessibility": "Uses a real anchor when href is supplied and marks the active record with aria-current=\"true\".",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "checklist",
+      "category": "Forms",
+      "description": "Operational task or sign-off checklist panel with optional completion progress bar.",
+      "source": "components/checklist.portal",
+      "example": "examples/checklist.html",
+      "rendered": "rendered/checklist.html",
+      "accessibility": "Uses a native progress element with aria-label and visible completed/total summary.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "swatch-set",
+      "category": "Data",
+      "description": "Compact colour, ink or material swatch strip with semantic tones and code labels.",
+      "source": "components/swatch-set.portal",
+      "example": "examples/swatch-set.html",
+      "rendered": "rendered/swatch-set.html",
+      "accessibility": "Always displays text labels alongside colour chips; colour chips are aria-hidden.",
+      "tokenReference": "docs/tokens.md"
+    },
+    {
+      "name": "action-group",
+      "category": "Actions",
+      "description": "Horizontal operational command toolbar grouping buttons, links and action forms.",
+      "source": "components/action-group.portal",
+      "example": "examples/action-group.html",
+      "rendered": "rendered/action-group.html",
+      "accessibility": "Uses role=\"group\" with an explicit aria-label describing the action group.",
       "tokenReference": "docs/tokens.md"
     }
   ],

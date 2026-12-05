@@ -1,22 +1,22 @@
 <props>
-  <prop name="id" type="string" nullable="true"/>
-  <prop name="label" type="string" required="true"/>
-  <prop name="triggerVariant" type="string" default="secondary" enum="primary secondary ghost"/>
-  <slot name="default" required="true"/>
+  prop id: string?
+  prop label: string
+  prop triggerVariant: "primary" | "secondary" | "ghost" = "secondary"
+  slot default
 </props>
 
 <template>
-<div class="portal-menu">
-  <button type="button" class="portal-button" t:attr-popovertarget="props.id ?? component.id" t:attr-data-variant="props.triggerVariant">
-    <span t:text="props.label"/>
-    <ui:icon name="chevron-down" size="sm"/>
-  </button>
-  <div class="portal-menu__panel portal-floating" popover="auto" t:attr-id="props.id ?? component.id">
-    <ul>
-      <ui:outlet name="default"/>
-    </ul>
+  <div class="portal-menu">
+    <button type="button" class="portal-button" popovertarget={props.id | default(component.id)} data-variant={props.triggerVariant}>
+      <span>{props.label}</span>
+      <ui:icon name="chevron-down" size="sm" />
+    </button>
+    <div class="portal-menu__panel portal-floating" popover="auto" id={props.id | default(component.id)}>
+      <ul>
+        <slot />
+      </ul>
+    </div>
   </div>
-</div>
 </template>
 
 <style>

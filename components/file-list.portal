@@ -1,11 +1,11 @@
 <props>
-  <slot name="default" required="true"/>
+  slot default
 </props>
 
 <template>
-<ul class="portal-file-list">
-  <ui:outlet name="default"/>
-</ul>
+  <ul class="portal-file-list">
+    <slot />
+  </ul>
 </template>
 
 <style>

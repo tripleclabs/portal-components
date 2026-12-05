@@ -1,0 +1,20 @@
+<main class="portal-theme portal-example">
+  <ui:grid columns="2">
+    <ui:sparkline-chart
+      label="Press throughput"
+      value="14,280 sheets/hr"
+      change="+8.4%"
+      trend="up"
+      tone="success"
+      points={[92, 108, 101, 118, 126, 121, 134, 142]}
+    />
+    <ui:sparkline-chart
+      label="Makeready waste"
+      value="3.1%"
+      change="-0.6%"
+      trend="down"
+      tone="warning"
+      points={[44, 41, 39, 36, 38, 34, 32, 31]}
+    />
+  </ui:grid>
+</main>

@@ -1,15 +1,17 @@
 <main class="portal-theme portal-example">
   <div>
-    <ui:basket-line t:for="input.lines" t:as="item" t:bind-key="item.line.id" t:bind-title="item.title" t:bind-detail="item.detail" t:bind-total="item.total" t:bind-line="item.line">
-      <ui:fill name="media">
-        <ui:media t:bind-src="item.image" alt="" ratio="1/1"/>
-      </ui:fill>
-    </ui:basket-line>
+    {#each input.lines as item}
+      <ui:basket-line @key={item.line.id} title={item.title} detail={item.detail} total={item.total} line={item.line}>
+        <slot:media>
+          <ui:media src={item.image} alt="" ratio="1/1" />
+        </slot:media>
+      </ui:basket-line>
+    {/each}
     <ui:basket-line title="Letterheads" detail="A4, 120gsm uncoated" quantity="Quantity: 2,500" total="£96.00">
-      <ui:fill name="actions">
+      <slot:actions>
         <ui:link href="#edit-letterheads">Edit</ui:link>
-      </ui:fill>
+      </slot:actions>
     </ui:basket-line>
-    <ui:basket-line title="Hochglanzveredelte Premiumgeschäftsausstattungsmappen" detail="A4, 350gsm silk" quantity="Menge: 25.000" total="€123.456.789,00"/>
+    <ui:basket-line title="Hochglanzveredelte Premiumgeschäftsausstattungsmappen" detail="A4, 350gsm silk" quantity="Menge: 25.000" total="€123.456.789,00" />
   </div>
 </main>

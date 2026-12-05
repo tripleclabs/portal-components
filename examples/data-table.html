@@ -1,0 +1,16 @@
+<main class="portal-theme portal-example">
+  <ui:data-table title="Active jobs" subtitle="Scheduled for today" count="2">
+    <slot:toolbar>
+      <ui:filter-bar action="" searchPlaceholder="Filter jobs..." />
+    </slot:toolbar>
+    <table>
+      <thead>
+        <tr><th>Job</th><th>Customer</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>JOB-4021</td><td>Acme Packaging</td><td><ui:badge variant="success">Running</ui:badge></td></tr>
+        <tr><td>JOB-4022</td><td>Northwind Print</td><td><ui:badge variant="warning">Setup</ui:badge></td></tr>
+      </tbody>
+    </table>
+  </ui:data-table>
+</main>

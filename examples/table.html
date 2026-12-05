@@ -1,11 +1,11 @@
 <main class="portal-theme portal-example">
   <ui:table caption="Recent orders">
-    <ui:fill name="head">
+    <slot:head>
       <tr>
         <th scope="col">Order</th>
         <th scope="col">Status</th>
       </tr>
-    </ui:fill>
+    </slot:head>
     <tr>
       <th scope="row">#1042</th>
       <td>In production</td>

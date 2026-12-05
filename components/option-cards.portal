@@ -1,16 +1,16 @@
 <props>
-  <prop name="legend" type="string" required="true"/>
-  <prop name="columns" type="string" default="3" enum="2 3 4"/>
-  <slot name="default" required="true"/>
+  prop legend: string
+  prop columns: "2" | "3" | "4" = "3"
+  slot default
 </props>
 
 <template>
-<fieldset class="portal-option-cards" t:attr-data-columns="props.columns">
-  <legend t:text="props.legend"/>
-  <div class="portal-option-cards__grid">
-    <ui:outlet name="default"/>
-  </div>
-</fieldset>
+  <fieldset class="portal-option-cards" data-columns={props.columns}>
+    <legend>{props.legend}</legend>
+    <div class="portal-option-cards__grid">
+      <slot />
+    </div>
+  </fieldset>
 </template>
 
 <style>

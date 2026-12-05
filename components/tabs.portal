@@ -1,16 +1,19 @@
 <props>
-  <prop name="label" type="string" required="true"/>
-  <prop name="tabs" type="array" required="true" description="One {id, title, selected?} per tab-panel, in the same order; id equals the panel id."/>
-  <slot name="default" required="true"/>
+  prop label: string
+  # One {id, title, selected?} per tab-panel, in the same order; id equals the panel id.
+  prop tabs: any[]
+  slot default
 </props>
 
 <template>
-<div class="portal-tabs" data-portal-behavior="tabs">
-  <div class="portal-tabs__list" data-portal-tablist="" t:attr-aria-label="props.label">
-    <button type="button" class="portal-tabs__tab" data-portal-tab="" data-portal-enhanced-only="" hidden="hidden" t:for="props.tabs" t:as="tab" t:attr-id="tab.id | append:'-tab'" t:attr-aria-controls="tab.id" t:attr-aria-selected="tab.selected ? 'true' : null" t:text="tab.title"/>
+  <div class="portal-tabs" @behavior="tabs">
+    <div class="portal-tabs__list" data-portal-tablist aria-label={props.label}>
+      {#each props.tabs as tab}
+        <button type="button" class="portal-tabs__tab" data-portal-tab data-portal-enhanced-only hidden id={tab.id ~ "-tab"} aria-controls={tab.id} aria-selected={"true" if tab.selected else null}>{tab.title}</button>
+      {/each}
+    </div>
+    <slot />
   </div>
-  <ui:outlet name="default"/>
-</div>
 </template>
 
 <style>

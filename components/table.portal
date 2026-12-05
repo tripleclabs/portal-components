@@ -1,19 +1,21 @@
 <props>
-  <prop name="caption" type="string" required="true"/>
-  <slot name="head"/>
-  <slot name="default" required="true"/>
+  prop caption: string
+  slot head?
+  slot default
 </props>
 
 <template>
-<div class="portal-table-wrap" tabindex="0" role="region" t:attr-aria-label="props.caption">
-  <table class="portal-table">
-    <caption t:text="props.caption"/>
-    <thead t:if="slots.head">
-      <ui:outlet name="head"/>
-    </thead>
-    <tbody>
-      <ui:outlet name="default"/>
-    </tbody>
-  </table>
-</div>
+  <div class="portal-table-wrap" tabindex="0" role="region" aria-label={props.caption}>
+    <table class="portal-table">
+      <caption>{props.caption}</caption>
+      {#if slots.head}
+        <thead>
+          <slot name="head" />
+        </thead>
+      {/if}
+      <tbody>
+        <slot />
+      </tbody>
+    </table>
+  </div>
 </template>

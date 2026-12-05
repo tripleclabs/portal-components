@@ -1,0 +1,120 @@
+<props>
+  prop action: string = ""
+  prop searchName: string = "q"
+  prop searchValue: string = ""
+  prop searchPlaceholder: string = "Search..."
+  prop hideSearch: bool = false
+  prop submitLabel: string = "Filter"
+  prop resetHref: string?
+  prop resetLabel: string = "Reset"
+  slot default?
+</props>
+
+<template>
+  <form class="portal-filter-bar" method="get" action={props.action} role="search">
+    {#if not props.hideSearch}
+      <div class="portal-filter-bar__search">
+        <ui:icon name="search" size="sm" />
+        <input
+          class="portal-filter-bar__input"
+          type="search"
+          name={props.searchName}
+          value={props.searchValue}
+          placeholder={props.searchPlaceholder}
+          aria-label={props.searchPlaceholder}
+        />
+      </div>
+    {/if}
+    {#if slots.default}
+      <div class="portal-filter-bar__controls">
+        <slot />
+      </div>
+    {/if}
+    <div class="portal-filter-bar__actions">
+      <button type="submit" class="portal-filter-bar__submit">{props.submitLabel}</button>
+      {#if props.resetHref}
+        <a class="portal-filter-bar__reset" href={props.resetHref}>{props.resetLabel}</a>
+      {/if}
+    </div>
+  </form>
+</template>
+
+<style>
+.portal-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2.5);
+}
+.portal-filter-bar__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 13rem;
+  min-inline-size: 10rem;
+}
+.portal-filter-bar__search .portal-icon {
+  position: absolute;
+  inset-inline-start: calc(var(--_s)*3);
+  color: var(--portal-text-muted);
+  pointer-events: none;
+}
+.portal-filter-bar__input {
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding-block: calc(var(--_s)*1.5);
+  padding-inline-start: calc(var(--_s)*8.5);
+  padding-inline-end: calc(var(--_s)*3);
+  border: 1px solid var(--_hairline);
+  border-radius: var(--portal-radius);
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  font: inherit;
+  font-size: .875rem;
+}
+.portal-filter-bar__input:focus-visible {
+  outline: 2px solid var(--_primary);
+  outline-offset: 1px;
+}
+.portal-filter-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+}
+.portal-filter-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--_s)*2);
+}
+.portal-filter-bar__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  padding: 0 calc(var(--_s)*3.5);
+  border: 1px solid transparent;
+  border-radius: var(--portal-radius);
+  background: var(--_primary);
+  color: var(--portal-primary-content, var(--portal-canvas));
+  font: inherit;
+  font-size: .875rem;
+  font-weight: var(--_portal-weight-medium);
+  cursor: pointer;
+}
+.portal-filter-bar__reset {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding: 0 calc(var(--_s)*2.5);
+  color: var(--portal-text-muted);
+  font-size: .875rem;
+  text-decoration: none;
+}
+.portal-filter-bar__submit:focus-visible,
+.portal-filter-bar__reset:focus-visible {
+  outline: 2px solid var(--_primary);
+  outline-offset: 2px;
+}
+.portal-filter-bar__reset:hover { color: var(--portal-text); text-decoration: underline; }
+</style>

@@ -1,16 +1,23 @@
 <props>
-  <prop name="amount" type="string" required="true"/>
-  <prop name="unit" type="string" nullable="true"/>
-  <prop name="compareAt" type="string" nullable="true"/>
-  <prop name="compareAtLabel" type="string" default="Was"/>
+  prop amount: string
+  prop unit: string?
+  prop compareAt: string?
+  prop compareAtLabel: string = "Was"
 </props>
 
 <template>
-<span class="portal-price">
-  <span class="portal-price__amount" t:text="props.amount"/>
-  <span class="portal-price__unit" t:if="props.unit" t:text="props.unit"/>
-  <s class="portal-price__was" t:if="props.compareAt"><span class="portal-visually-hidden" t:text="props.compareAtLabel | append:' '"/> <span t:text="props.compareAt"/></s>
-</span>
+  <span class="portal-price">
+    <span class="portal-price__amount">{props.amount}</span>
+    {#if props.unit}
+      <span class="portal-price__unit">{props.unit}</span>
+    {/if}
+    {#if props.compareAt}
+      <s class="portal-price__was">
+        <span class="portal-visually-hidden">{props.compareAtLabel ~ " "}</span>
+        <span>{props.compareAt}</span>
+      </s>
+    {/if}
+  </span>
 </template>
 
 <style>

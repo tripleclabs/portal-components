@@ -1,21 +1,25 @@
 <props>
-  <slot name="default"/>
-  <slot name="header"/>
-  <slot name="footer"/>
+  slot default?
+  slot header?
+  slot footer?
 </props>
 
 <template>
-<section class="portal-card">
-  <header class="portal-card__header" t:if="slots.header">
-    <ui:outlet name="header"/>
-  </header>
-  <div class="portal-card__body">
-    <ui:outlet name="default"/>
-  </div>
-  <footer class="portal-card__footer" t:if="slots.footer">
-    <ui:outlet name="footer"/>
-  </footer>
-</section>
+  <section class="portal-card">
+    {#if slots.header}
+      <header class="portal-card__header">
+        <slot name="header" />
+      </header>
+    {/if}
+    <div class="portal-card__body">
+      <slot />
+    </div>
+    {#if slots.footer}
+      <footer class="portal-card__footer">
+        <slot name="footer" />
+      </footer>
+    {/if}
+  </section>
 </template>
 
 <style>

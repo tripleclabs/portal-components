@@ -1,12 +1,12 @@
 <props>
-  <prop name="label" type="string" required="true"/>
-  <slot name="default" required="true"/>
+  prop label: string
+  slot default
 </props>
 
 <template>
-<ol class="portal-timeline" t:attr-aria-label="props.label">
-  <ui:outlet name="default"/>
-</ol>
+  <ol class="portal-timeline" aria-label={props.label}>
+    <slot />
+  </ol>
 </template>
 
 <style>

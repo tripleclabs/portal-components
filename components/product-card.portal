@@ -1,32 +1,42 @@
 <props>
-  <prop name="href" type="string" required="true"/>
-  <prop name="title" type="string" required="true"/>
-  <slot name="media"/>
-  <slot name="meta"/>
-  <slot name="price"/>
-  <slot name="actions"/>
+  prop href: string
+  prop title: string
+  slot media?
+  slot meta?
+  slot price?
+  slot actions?
 </props>
 
 <template>
-<article class="portal-product-card">
-  <div class="portal-product-card__media" t:if="slots.media">
-    <ui:outlet name="media"/>
-  </div>
-  <div class="portal-product-card__body">
-    <div class="portal-product-card__head">
-      <h3 class="portal-product-card__title"><a t:attr-href="props.href" t:text="props.title"/></h3>
-      <div class="portal-product-card__meta" t:if="slots.meta">
-        <ui:outlet name="meta"/>
+  <article class="portal-product-card">
+    {#if slots.media}
+      <div class="portal-product-card__media">
+        <slot name="media" />
       </div>
+    {/if}
+    <div class="portal-product-card__body">
+      <div class="portal-product-card__head">
+        <h3 class="portal-product-card__title">
+          <a href={props.href}>{props.title}</a>
+        </h3>
+        {#if slots.meta}
+          <div class="portal-product-card__meta">
+            <slot name="meta" />
+          </div>
+        {/if}
+      </div>
+      {#if slots.price}
+        <div class="portal-product-card__price">
+          <slot name="price" />
+        </div>
+      {/if}
+      {#if slots.actions}
+        <div class="portal-product-card__actions">
+          <slot name="actions" />
+        </div>
+      {/if}
     </div>
-    <div class="portal-product-card__price" t:if="slots.price">
-      <ui:outlet name="price"/>
-    </div>
-    <div class="portal-product-card__actions" t:if="slots.actions">
-      <ui:outlet name="actions"/>
-    </div>
-  </div>
-</article>
+  </article>
 </template>
 
 <style>

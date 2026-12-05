@@ -1,32 +1,41 @@
 <props>
-  <prop name="title" type="string" required="true"/>
-  <prop name="state" type="string" default="upcoming" enum="done current upcoming"/>
-  <prop name="time" type="string" nullable="true"/>
-  <prop name="stateLabel" type="string" nullable="true"/>
-  <slot name="default"/>
+  prop title: string
+  prop state: "done" | "current" | "upcoming" = "upcoming"
+  prop time: string?
+  prop stateLabel: string?
+  slot default?
 </props>
 
 <template>
-<li class="portal-timeline-step" t:attr-data-state="props.state" t:attr-aria-current="props.state | remove:'done' | remove:'upcoming' ? 'step' : null">
-  <span class="portal-timeline-step__marker" aria-hidden="true">
-    <ui:icon name="check" size="sm"/>
-  </span>
-  <div class="portal-timeline-step__body">
-    <p class="portal-timeline-step__head">
-      <span class="portal-timeline-step__title">
-        <span class="portal-visually-hidden" t:if="props.stateLabel" t:text="props.stateLabel | append:' '"/>
-        <span class="portal-visually-hidden" t:elseif="props.state | remove:'current' | remove:'upcoming'" t:text="'Completed:' | append:' '"/>
-        <span class="portal-visually-hidden" t:elseif="props.state | remove:'done' | remove:'upcoming'" t:text="'Current step:' | append:' '"/>
-        <span class="portal-visually-hidden" t:else="" t:text="'Upcoming:' | append:' '"/>
-        <span t:text="props.title"/>
-      </span>
-      <span class="portal-timeline-step__time" t:if="props.time" t:text="props.time"/>
-    </p>
-    <div class="portal-timeline-step__detail" t:if="slots.default">
-      <ui:outlet name="default"/>
+  <li class="portal-timeline-step" data-state={props.state} aria-current={"step" if props.state == "current" else null}>
+    <span class="portal-timeline-step__marker" aria-hidden="true">
+      <ui:icon name="check" size="sm" />
+    </span>
+    <div class="portal-timeline-step__body">
+      <p class="portal-timeline-step__head">
+        <span class="portal-timeline-step__title">
+          {#if props.stateLabel}
+            <span class="portal-visually-hidden">{props.stateLabel ~ " "}</span>
+          {:else if props.state == "done"}
+            <span class="portal-visually-hidden">{"Completed:" ~ " "}</span>
+          {:else if props.state == "current"}
+            <span class="portal-visually-hidden">{"Current step:" ~ " "}</span>
+          {:else}
+            <span class="portal-visually-hidden">{"Upcoming:" ~ " "}</span>
+          {/if}
+          <span>{props.title}</span>
+        </span>
+        {#if props.time}
+          <span class="portal-timeline-step__time">{props.time}</span>
+        {/if}
+      </p>
+      {#if slots.default}
+        <div class="portal-timeline-step__detail">
+          <slot />
+        </div>
+      {/if}
     </div>
-  </div>
-</li>
+  </li>
 </template>
 
 <style>

@@ -1,0 +1,52 @@
+<props>
+  prop ratio: "1:2" | "2:3" | "1:1" = "1:2"
+  prop stickyDetail: bool = false
+  slot master
+  slot detail
+</props>
+
+<template>
+  <div class="portal-master-detail" data-ratio={props.ratio} data-sticky-detail={props.stickyDetail}>
+    <aside class="portal-master-detail__master" aria-label="Items">
+      <slot name="master" />
+    </aside>
+    <div class="portal-master-detail__detail">
+      <slot name="detail" />
+    </div>
+  </div>
+</template>
+
+<style>
+.portal-master-detail {
+  display: grid;
+  gap: calc(var(--_s)*5);
+  align-items: start;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2fr);
+}
+.portal-master-detail[data-ratio="2:3"] {
+  grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
+}
+.portal-master-detail[data-ratio="1:1"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.portal-master-detail__master,
+.portal-master-detail__detail {
+  min-inline-size: 0;
+  display: grid;
+  gap: calc(var(--_s)*4);
+}
+.portal-master-detail[data-sticky-detail="true"] .portal-master-detail__detail {
+  position: sticky;
+  inset-block-start: calc(var(--_s)*4);
+}
+@media (max-width: 56rem) {
+  .portal-master-detail,
+  .portal-master-detail[data-ratio="2:3"],
+  .portal-master-detail[data-ratio="1:1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal-master-detail[data-sticky-detail="true"] .portal-master-detail__detail {
+    position: static;
+  }
+}
+</style>

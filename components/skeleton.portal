@@ -1,9 +1,9 @@
 <props>
-  <prop name="shape" type="string" default="line" enum="line block circle"/>
+  prop shape: "line" | "block" | "circle" = "line"
 </props>
 
 <template>
-<span class="portal-skeleton" aria-hidden="true" t:attr-data-shape="props.shape"/>
+  <span class="portal-skeleton" aria-hidden="true" data-shape={props.shape}></span>
 </template>
 
 <style>

@@ -1,24 +1,32 @@
 <props>
-  <prop name="language" type="string" nullable="true"/>
-  <prop name="copy" type="boolean" default="true"/>
-  <prop name="copyLabel" type="string" default="Copy"/>
-  <prop name="copiedMessage" type="string" default="Copied"/>
-  <slot name="default" required="true"/>
+  prop language: string?
+  prop copy: bool = true
+  prop copyLabel: string = "Copy"
+  prop copiedMessage: string = "Copied"
+  slot default
 </props>
 
 <template>
-<div class="portal-code-block" data-portal-behavior="copy">
-  <div class="portal-code-block__bar" t:if="props.language ?? props.copy">
-    <span class="portal-code-block__language" t:if="props.language" t:text="props.language"/>
-    <button type="button" class="portal-copy" data-portal-command="copy" data-portal-enhanced-only="" hidden="hidden" t:if="props.copy">
-      <ui:icon name="copy" size="sm"/>
-      <ui:icon name="check" size="sm"/>
-      <span t:text="props.copyLabel"/>
-    </button>
-    <span data-portal-copied-text="" hidden="hidden" t:if="props.copy" t:text="props.copiedMessage"/>
+  <div class="portal-code-block" @behavior="copy">
+    {#if props.language or props.copy}
+      <div class="portal-code-block__bar">
+        {#if props.language}
+          <span class="portal-code-block__language">{props.language}</span>
+        {/if}
+        {#if props.copy}
+          <button type="button" class="portal-copy" data-portal-command="copy" data-portal-enhanced-only hidden>
+            <ui:icon name="copy" size="sm" />
+            <ui:icon name="check" size="sm" />
+            <span>{props.copyLabel}</span>
+          </button>
+        {/if}
+        {#if props.copy}
+          <span data-portal-copied-text="" hidden>{props.copiedMessage}</span>
+        {/if}
+      </div>
+    {/if}
+    <pre tabindex="0" dir="ltr"><code data-portal-copy-source><slot /></code></pre>
   </div>
-  <pre tabindex="0" dir="ltr"><code data-portal-copy-source=""><ui:outlet name="default"/></code></pre>
-</div>
 </template>
 
 <style>

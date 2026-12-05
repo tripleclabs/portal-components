@@ -1,18 +1,18 @@
 <props>
-  <prop name="name" type="string" required="true"/>
-  <prop name="value" type="string" default="on"/>
-  <prop name="checked" type="boolean" default="false"/>
-  <prop name="disabled" type="boolean" default="false"/>
-  <prop name="required" type="boolean" default="false"/>
-  <prop name="describedby" type="string" nullable="true"/>
-  <slot name="default" required="true"/>
+  prop name: string
+  prop value: string = "on"
+  prop checked: bool = false
+  prop disabled: bool = false
+  prop required: bool = false
+  prop describedby: string?
+  slot default
 </props>
 
 <template>
-<label class="portal-choice">
-  <input type="checkbox" t:attr-name="props.name" t:attr-value="props.value" t:attr-checked="props.checked" t:attr-disabled="props.disabled" t:attr-required="props.required" t:attr-aria-describedby="props.describedby"/>
-  <span>
-    <ui:outlet name="default"/>
-  </span>
-</label>
+  <label class="portal-choice">
+    <input type="checkbox" name={props.name} value={props.value} checked={props.checked} disabled={props.disabled} required={props.required} aria-describedby={props.describedby} />
+    <span>
+      <slot />
+    </span>
+  </label>
 </template>

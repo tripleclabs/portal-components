@@ -1,26 +1,34 @@
 <props>
-  <prop name="product" type="object" required="true" description="What the button buys. Its id reaches the checkout module signed, so a visitor cannot swap it.">
-    <prop name="id" type="string" required="true"/>
-    <prop name="name" type="string" required="true"/>
-  </prop>
-  <prop name="price" type="string" nullable="true" description="The price shown above the button, formatted by the server."/>
-  <prop name="label" type="string" default="Buy now"/>
-  <prop name="quantityLabel" type="string" default="Quantity"/>
-  <prop name="max" type="integer" default="99"/>
+  # What the button buys. Its id reaches the checkout module signed, so a visitor cannot swap it.
+  prop product: {
+    id: string
+    name: string
+  }
+  # The price shown above the button, formatted by the server.
+  prop price: string?
+  prop label: string = "Buy now"
+  prop quantityLabel: string = "Quantity"
+  prop max: int = 99
 </props>
 
 <template>
-<div class="portal-buy-now">
-  <p class="portal-buy-now__price" t:if="props.price" t:text="props.price"/>
-  <ui:quantity-input t:bind-id="component.id | append:'-quantity'" name="quantity" t:bind-label="props.quantityLabel" t:bind-max="props.max"/>
-  <div class="portal-buy-now__errors" role="alert" t:if="errors">
-    <p class="portal-field__error" t:for="errors" t:as="error" t:text="error.message"/>
+  <div class="portal-buy-now">
+    {#if props.price}
+      <p class="portal-buy-now__price">{props.price}</p>
+    {/if}
+    <ui:quantity-input id={component.id ~ "-quantity"} name="quantity" label={props.quantityLabel} max={props.max} />
+    {#if errors}
+      <div class="portal-buy-now__errors" role="alert">
+        {#each errors as error}
+          <p class="portal-field__error">{error.message}</p>
+        {/each}
+      </div>
+    {/if}
+    <button class="portal-button" data-size="lg" on:click={submit}>
+      <span>{props.label}</span>
+      <span class="portal-visually-hidden">{props.product.name}</span>
+    </button>
   </div>
-  <button class="portal-button" data-size="lg" t:click="submit">
-    <span t:text="props.label"/>
-    <span class="portal-visually-hidden" t:text="props.product.name"/>
-  </button>
-</div>
 </template>
 
 <style>
@@ -29,7 +37,7 @@
 .portal-buy-now__errors > * { margin: 0; }
 </style>
 
-<server security="privileged"><![CDATA[
+<server privileged>
 -- Buy now hands the visitor to checkout. The site's own `checkout` library
 -- creates the checkout (we recommend a Stripe hosted Checkout Session) and
 -- returns its https URL; this export redirects there.
@@ -41,4 +49,4 @@ function exports.submit(props: Props, input: { quantity: integer }): ComponentRe
   local session = ctx.script.load("checkout").create({ productId = props.product.id, quantity = input.quantity })
   return { redirect = session.url }
 end
-]]></server>
+</server>

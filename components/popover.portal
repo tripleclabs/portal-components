@@ -1,20 +1,20 @@
 <props>
-  <prop name="id" type="string" nullable="true"/>
-  <prop name="label" type="string" required="true"/>
-  <prop name="iconOnly" type="boolean" default="false"/>
-  <slot name="default" required="true"/>
+  prop id: string?
+  prop label: string
+  prop iconOnly: bool = false
+  slot default
 </props>
 
 <template>
-<span class="portal-popover">
-  <button type="button" class="portal-popover__trigger" t:attr-popovertarget="props.id ?? component.id">
-    <ui:icon name="circle-help" size="sm"/>
-    <span t:attr-class="props.iconOnly ? 'portal-visually-hidden' : null" t:text="props.label"/>
-  </button>
-  <span class="portal-popover__panel portal-floating" popover="auto" t:attr-id="props.id ?? component.id">
-    <ui:outlet name="default"/>
+  <span class="portal-popover">
+    <button type="button" class="portal-popover__trigger" popovertarget={props.id | default(component.id)}>
+      <ui:icon name="circle-help" size="sm" />
+      <span class={"portal-visually-hidden" if props.iconOnly else null}>{props.label}</span>
+    </button>
+    <span class="portal-popover__panel portal-floating" popover="auto" id={props.id | default(component.id)}>
+      <slot />
+    </span>
   </span>
-</span>
 </template>
 
 <style>

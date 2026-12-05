@@ -1,27 +1,27 @@
 <div class="portal-theme portal-layout">
   <ui:site-header>
-    <ui:fill name="brand">
+    <slot:brand>
       <a href="#top">
-        <ui:icon name="layers" size="lg"/>
+        <ui:icon name="layers" size="lg" />
         Paper &amp; Form Developers
       </a>
-    </ui:fill>
-    <ui:fill name="nav">
+    </slot:brand>
+    <slot:nav>
       <ui:nav-link href="#guides">Guides</ui:nav-link>
-      <ui:nav-link href="#reference" t:bind-current="true">API reference</ui:nav-link>
+      <ui:nav-link href="#reference" current={true}>API reference</ui:nav-link>
       <ui:nav-link href="#changelog">Changelog</ui:nav-link>
-    </ui:fill>
-    <ui:fill name="actions">
+    </slot:nav>
+    <slot:actions>
       <ui:link href="#dashboard" variant="button">
         Dashboard
-        <ui:icon name="arrow-up-right" size="sm"/>
+        <ui:icon name="arrow-up-right" size="sm" />
       </ui:link>
-    </ui:fill>
+    </slot:actions>
   </ui:site-header>
   <main id="top">
     <ui:container>
       <ui:page-header title="Orders API" description="Place, track and reorder print from your own systems. Every request is authenticated with a secret key and returns JSON.">
-        <ui:fill name="breadcrumbs">
+        <slot:breadcrumbs>
           <ui:breadcrumbs>
             <li>
               <a href="#reference">API reference</a>
@@ -30,13 +30,13 @@
               <span aria-current="page">Orders</span>
             </li>
           </ui:breadcrumbs>
-        </ui:fill>
-        <ui:fill name="actions">
+        </slot:breadcrumbs>
+        <slot:actions>
           <ui:link href="#openapi">
-            <ui:icon name="download" size="sm"/>
+            <ui:icon name="download" size="sm" />
             OpenAPI document
           </ui:link>
-        </ui:fill>
+        </slot:actions>
       </ui:page-header>
       <div class="layout-split">
         <div class="layout-body">
@@ -48,7 +48,7 @@
           </section>
           <section aria-labelledby="endpoints">
             <h2 id="endpoints">Endpoints</h2>
-            <ui:endpoint method="GET" path="/v1/orders/{reference}" summary="Retrieve one order with its line items and production status.">
+            <ui:endpoint method="GET" path="/v1/orders/&#123;reference&#125;" summary="Retrieve one order with its line items and production status.">
               <ui:property-table caption="Path parameters">
                 <tr>
                   <td>
@@ -80,39 +80,39 @@
                 </tr>
               </ui:property-table>
             </ui:endpoint>
-            <ui:endpoint method="DELETE" path="/v1/orders/{reference}" summary="Cancel an order before its proof is approved."/>
+            <ui:endpoint method="DELETE" path="/v1/orders/&#123;reference&#125;" summary="Cancel an order before its proof is approved." />
           </section>
           <section aria-labelledby="examples">
             <h2 id="examples">Examples</h2>
-            <ui:tabs label="Example language" t:bind-tabs="input.tabs">
+            <ui:tabs label="Example language" tabs={input.tabs}>
               <ui:tab-panel id="example-shell" title="Shell">
                 <ui:code-block language="Shell">curl https://print.example/v1/orders/PF-1042 \
   -H "Authorization: Bearer $PAPER_AND_FORM_KEY"</ui:code-block>
               </ui:tab-panel>
               <ui:tab-panel id="example-javascript" title="JavaScript">
-                <ui:code-block language="JavaScript">const response = await fetch("https://print.example/v1/orders/PF-1042", {
-  headers: { Authorization: `Bearer ${process.env.PAPER_AND_FORM_KEY}` },
-});
+                <ui:code-block language="JavaScript">const response = await fetch("https://print.example/v1/orders/PF-1042", &#123;
+  headers: &#123; Authorization: `Bearer $&#123;process.env.PAPER_AND_FORM_KEY&#125;` &#125;,
+&#125;);
 const order = await response.json();</ui:code-block>
               </ui:tab-panel>
               <ui:tab-panel id="example-response" title="Response">
-                <ui:code-block language="JSON">{
+                <ui:code-block language="JSON">&#123;
   "reference": "PF-1042",
   "status": "printing",
   "total": "58.80",
   "currency": "GBP"
-}</ui:code-block>
+&#125;</ui:code-block>
               </ui:tab-panel>
             </ui:tabs>
           </section>
         </div>
         <div class="layout-sticky">
           <ui:card>
-            <ui:fill name="header">
+            <slot:header>
               <h2>Your keys</h2>
-            </ui:fill>
+            </slot:header>
             <ui:stack>
-              <ui:key-display label="Test key" value="pf_test_4Rk8Wm2QxN7cTb5Lp9Hs1Vd6" masked="pf_test_••••1Vd6"/>
+              <ui:key-display label="Test key" value="pf_test_4Rk8Wm2QxN7cTb5Lp9Hs1Vd6" masked="pf_test_••••1Vd6" />
               <p>
                 Rotate keys from the dashboard. Press
                 <ui:kbd>Ctrl</ui:kbd>
@@ -132,8 +132,8 @@ const order = await response.json();</ui:code-block>
       <ui:nav-link href="#status">API status</ui:nav-link>
       <ui:nav-link href="#support">Support</ui:nav-link>
     </nav>
-    <ui:fill name="legal">
+    <slot:legal>
       <p>Sample layout · Fictional data · Business actions are disabled</p>
-    </ui:fill>
+    </slot:legal>
   </ui:site-footer>
 </div>
